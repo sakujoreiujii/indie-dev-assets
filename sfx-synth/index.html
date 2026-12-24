@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 8-Bit Game SFX Generator: Retro Sound Effects WAV Maker | PixelForge</title>
+<meta name="description" content="Free 8-bit and 16-bit game SFX generator in your browser. A browser jsfxr alternative: make retro pixel art sound effects (coin, jump, laser, explosion) and download 16-bit 44.1 kHz WAV files. Indie game audio generator, 100% client-side, no upload.">
+<meta name="keywords" content="free 8-bit game sfx generator, retro pixel art sound effects wav maker, browser jsfxr alternative, indie game audio generator, chiptune sound effect maker, 16-bit sfx generator">
+<link rel="canonical" href="https://sakujoreiujii.github.io/indie-dev-assets/sfx-synth/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free 8-Bit Game SFX Generator: Retro Sound Effects WAV Maker (jsfxr Alternative)">
+<meta property="og:description" content="Make retro 8-bit and 16-bit game sound effects from 10 presets, tweak every synth parameter and export 16-bit WAV, JSON presets and Godot 4, Phaser 3 or Unity snippets. Free, no upload.">
+<meta property="og:url" content="https://sakujoreiujii.github.io/indie-dev-assets/sfx-synth/">
+<meta property="og:image" content="https://sakujoreiujii.github.io/indie-dev-assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../samples/icons/gem_cut_ruby.png">
+<style>
+:root{--bg:#0e0f17;--panel:#161826;--panel2:#1d2033;--line:#2a2e47;--text:#e8e9f3;--muted:#9aa0bd;--accent:#7c5cff;--amber:#ffb547;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#b9a8ff}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:#11121c}
+.brand{color:var(--text);text-decoration:none;font-weight:700}
+.brand span{color:var(--muted);font-weight:400}
+.top nav{display:flex;flex-wrap:wrap;gap:14px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--text)}
+main{max-width:1240px;margin:0 auto;padding:22px}
+h1{font-size:28px;margin:6px 0}
+h2{font-size:16px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:920px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--amber);margin:0}
+.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.samples .lbl{color:var(--muted);font-size:13px;margin-right:4px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 12px}
+button:hover{border-color:var(--accent)}
+button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.toolbar .sp{margin-left:auto}
+.stage{border-radius:10px;background:#0a0b12;border:1px solid var(--line);padding:8px;overflow:hidden}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stats div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.stats b{display:block;color:var(--text);font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ctrl label.f{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.ctrl label.f b{color:var(--text);font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{padding:5px 10px;font-size:13px}
+.lbl2{font-size:13px;color:var(--muted);margin:0 0 4px}
+.exp{margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.expactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.status{font-size:13px;color:var(--ok)}
+pre{margin:0;background:#0a0b12;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:320px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.cta{margin-top:16px;border:1px solid #4a3d8f;background:linear-gradient(135deg,#1d1a3a,#161826);border-radius:12px;padding:18px}
+.cta h2{margin-bottom:6px}
+.cta p{color:var(--muted);margin:0 0 12px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:8px}
+.cta .btns a{text-decoration:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 12px;font-size:14px}
+.cta .btns a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta .btns a:hover{border-color:var(--amber)}
+.faq{margin-top:16px;color:var(--muted);font-size:14px}
+.faq h2{color:var(--text)}
+.faq h3{font-size:14px;color:var(--text);margin:10px 0 2px}
+.faq p{margin:0}
+footer.bar{margin-top:26px;border-top:1px solid var(--line);padding:14px 22px 22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;font-size:13px;color:var(--muted)}
+footer.bar a{text-decoration:none}
+footer.bar a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">samueluzandev <span>/ indie dev assets</span></a>
+  <nav>
+    <a href="../">Showcase</a>
+    <a href="../sprite-tester/">Spritesheet Tool</a>
+    <a href="../palette-tool/">Tile &amp; Palette Tool</a>
+    <a href="../tileset-slicer/">Tileset Slicer</a>
+    <a href="./" aria-current="page">Retro SFX Generator</a>
+    <a href="../rpg-demo/">RPG Demo</a>
+    <a href="../platformer-demo/">Platformer Demo</a>
+    <a href="../cozyfarm-demo/">CozyFarm Demo</a>
+    <a href="../cyberneon-demo/">CyberNeon Demo</a>
+    <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">itch.io Store</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Free browser tool, 100% client-side, no upload</p>
+  <h1>PixelForge Retro 8-Bit &amp; 16-Bit Game SFX Generator</h1>
+  <p class="lead">A free browser jsfxr alternative for indie game audio. Click one of 10 retro game sound presets, tweak waveform, pitch slide, envelope, duty cycle, vibrato, bitcrush and low-pass filter, watch the live waveform, then download a clean 16-bit 44.1 kHz mono WAV. Every sound is synthesized in pure JavaScript, so the WAV export works the same in any modern browser.</p>
+
+  <div class="samples" id="presets">
+    <span class="lbl">1-click presets:</span>
+    <button class="preset" data-p="coin">Coin / Pickup</button>
+    <button class="preset" data-p="jump">Jump</button>
+    <button class="preset" data-p="laser">Laser / Shoot</button>
+    <button class="preset" data-p="explosion">Explosion</button>
+    <button class="preset" data-p="hit">Hit / Hurt</button>
+    <button class="preset" data-p="powerup">Power-Up</button>
+    <button class="preset" data-p="blip">Menu Blip</button>
+    <button class="preset" data-p="footstep">Footstep</button>
+    <button class="preset" data-p="magic">Magic Cast</button>
+    <button class="preset" data-p="chest">Chest Unlock</button>
+    <button id="mutate" title="Small random variations of the current sound">Mutate</button>
+    <button id="random" title="Completely random sound">Randomize</button>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="toolbar">
+        <button id="play" class="active">Play Sound</button>
+        <span id="soundLabel"></span>
+        <span class="sp">Space = replay</span>
+      </div>
+      <div class="stage"><canvas id="scope" width="860" height="260" aria-label="Synthesized waveform oscilloscope"></canvas></div>
+      <div class="stats">
+        <div>Duration<b id="stDur">0 ms</b></div>
+        <div>Peak level<b id="stPeak">0.00</b></div>
+        <div>WAV size<b id="stSize">0 KB</b></div>
+        <div>Format<b>16-bit 44.1k</b></div>
+      </div>
+      <p class="lead" style="font-size:13px;margin:10px 0 0">The oscilloscope draws the exact PCM samples that are written to the WAV file. Dashed lines mark the attack, sustain and decay sections.</p>
+    </section>
+
+    <aside class="panel ctrl">
+      <h2>Synth controls</h2>
+      <p class="lbl2">Waveform</p>
+      <div class="seg" id="waves">
+        <button data-w="square">Square</button>
+        <button data-w="saw">Sawtooth</button>
+        <button data-w="triangle">Triangle</button>
+        <button data-w="sine">Sine</button>
+        <button data-w="noise">Noise</button>
+      </div>
+      <label class="f">Base Frequency: <b id="v_freq"></b><input id="freq" type="range" min="20" max="4000" step="1"></label>
+      <label class="f">Pitch Slide: <b id="v_slide"></b><input id="slide" type="range" min="-6000" max="6000" step="10"></label>
+      <label class="f">Attack: <b id="v_attack"></b><input id="attack" type="range" min="0" max="500" step="1"></label>
+      <label class="f">Sustain: <b id="v_sustain"></b><input id="sustain" type="range" min="0" max="1000" step="1"></label>
+      <label class="f">Decay: <b id="v_decay"></b><input id="decay" type="range" min="5" max="2000" step="1"></label>
+      <label class="f">Duty Cycle (Square): <b id="v_duty"></b><input id="duty" type="range" min="5" max="95" step="1"></label>
+      <label class="f">Vibrato Depth: <b id="v_vibDepth"></b><input id="vibDepth" type="range" min="0" max="100" step="1"></label>
+      <label class="f">Vibrato Speed: <b id="v_vibSpeed"></b><input id="vibSpeed" type="range" min="0" max="30" step="0.5"></label>
+      <label class="f">Bitcrush: <b id="v_bits"></b><input id="bits" type="range" min="4" max="16" step="1"></label>
+      <label class="f">Low-Pass Filter Cutoff: <b id="v_cutoff"></b><input id="cutoff" type="range" min="100" max="20000" step="50"></label>
+      <label class="f">Volume: <b id="v_volume"></b><input id="volume" type="range" min="0" max="100" step="1"></label>
+    </aside>
+  </div>
+
+  <section class="panel exp">
+    <h2>1-click exports</h2>
+    <div class="expactions">
+      <button id="dlWav" class="active">Download 16-bit WAV</button>
+      <button id="dlZip">Download Batch Pack (ZIP, 5 WAV variants)</button>
+      <button id="dlJson">Download 5-Variant JSON</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-tab="json" class="active">Preset JSON</button>
+      <button data-tab="godot">Godot 4 GDScript</button>
+      <button data-tab="phaser">Phaser 3</button>
+      <button data-tab="unity">Unity C#</button>
+    </div>
+    <div class="expactions">
+      <button id="copy">Copy</button>
+      <button id="download">Download</button>
+      <span class="status" id="status"></span>
+    </div>
+    <pre id="export" aria-label="Export preview"></pre>
+  </section>
+
+  <section class="cta" aria-label="Game audio packs">
+    <h2>Need finished retro sound effects and 16-bit music?</h2>
+    <p>Get our hand-crafted game audio packs: 315 ByteForge sound effects plus ChiptuneForge, CyberSynth and CozyFarm 16-bit music loops, ready for Godot, Unity, GameMaker and Phaser.</p>
+    <div class="btns">
+      <a class="primary" href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">All-Access Vault: 15 packs, $34.99 (70% off)</a>
+      <a href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">ByteForge Game SFX, $7.00</a>
+      <a href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">ChiptuneForge 16-Bit RPG Music, $7.00</a>
+      <a href="https://samueluzandev.itch.io/cybersynth-16bit-scifi-music" target="_blank" rel="noopener">CyberSynth 16-Bit Sci-Fi Music, $7.00</a>
+      <a href="https://samueluzandev.itch.io/cozyfarm-16bit-acoustic-music" target="_blank" rel="noopener">CozyFarm 16-Bit Acoustic Music, $7.00</a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>About this free retro game sound effects maker</h2>
+    <h3>Which formats can I export?</h3>
+    <p>Every sound downloads as a standard 16-bit PCM mono WAV at 44.1 kHz, which Godot 4, Unity, GameMaker, Phaser 3, RPG Maker and most audio editors import directly. Preset JSON lets you reproduce or share the exact synth parameters.</p>
+    <h3>Is it a jsfxr alternative?</h3>
+    <p>Yes. It uses the same kind of retro synthesis (square waves with duty cycle, pitch slides, envelopes, vibrato and noise) with bitcrush and a low-pass filter added for 8-bit and 16-bit character, and it runs entirely in your browser with no upload.</p>
+    <h3>More free tools</h3>
+    <p><a href="../sprite-tester/">Spritesheet Animation Previewer</a>, <a href="../palette-tool/">Tilemap Seam Checker &amp; Palette Extractor</a>, <a href="../tileset-slicer/">Tileset Slicer &amp; Tilemap Exporter</a> and the <a href="../">full showcase with 4 playable demos</a>.</p>
+  </section>
+</main>
+<footer class="bar">
+  <span>Free tool by samueluzandev.</span>
+  <a href="../">Full Showcase &amp; 4 Playable Demos</a>
+  <a href="../sprite-tester/">Spritesheet Previewer</a>
+  <a href="../palette-tool/">Tilemap Seam Checker &amp; Palette Extractor</a>
+  <a href="../tileset-slicer/">Tileset Slicer</a>
+  <a href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">ByteForge Game SFX</a>
+  <a href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">ChiptuneForge 16-Bit RPG Music</a>
+  <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">More game assets on itch.io</a>
+  <a href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">All-Access Vault: 15 packs, 70% off</a>
+</footer>
+<script>
+(function(){
+"use strict";
+var SR=44100;
+var $=function(id){return document.getElementById(id)};
+var KEYS=["wave","freq","slide","attack","sustain","decay","duty","vibDepth","vibSpeed","bits","cutoff","volume","seed"];
+var PRESETS={
+ coin:{label:"Coin / Pickup",file:"coin_pickup",wave:"square",freq:988,slide:0,attack:0,sustain:70,decay:260,duty:50,vibDepth:0,vibSpeed:0,bits:16,cutoff:20000,volume:50,seed:11,coinAt:70},
+ jump:{label:"Jump",file:"jump",wave:"square",freq:240,slide:900,attack:0,sustain:40,decay:160,duty:50,vibDepth:0,vibSpeed:0,bits:16,cutoff:14000,volume:50,seed:12},
+ laser:{label:"Laser / Shoot",file:"laser_shoot",wave:"saw",freq:1400,slide:-3200,attack:0,sustain:20,decay:180,duty:50,vibDepth:0,vibSpeed:0,bits:16,cutoff:12000,volume:50,seed:13},
+ explosion:{label:"Explosion",file:"explosion",wave:"noise",freq:420,slide:-500,attack:0,sustain:120,decay:650,duty:50,vibDepth:0,vibSpeed:0,bits:10,cutoff:4500,volume:70,seed:14},
+ hit:{label:"Hit / Hurt",file:"hit_hurt",wave:"noise",freq:900,slide:-1400,attack:0,sustain:20,decay:150,duty:50,vibDepth:0,vibSpeed:0,bits:12,cutoff:7000,volume:65,seed:15},
+ powerup:{label:"Power-Up",file:"power_up",wave:"square",freq:330,slide:1400,attack:0,sustain:180,decay:220,duty:25,vibDepth:8,vibSpeed:12,bits:16,cutoff:16000,volume:50,seed:16},
+ blip:{label:"Menu Blip",file:"menu_blip",wave:"square",freq:880,slide:0,attack:0,sustain:10,decay:50,duty:50,vibDepth:0,vibSpeed:0,bits:16,cutoff:20000,volume:45,seed:17},
+ footstep:{label:"Footstep",file:"footstep",wave:"noise",freq:260,slide:-300,attack:0,sustain:5,decay:60,duty:50,vibDepth:0,vibSpeed:0,bits:8,cutoff:2200,volume:60,seed:18},
+ magic:{label:"Magic Cast",file:"magic_cast",wave:"sine",freq:520,slide:700,attack:20,sustain:120,decay:380,duty:50,vibDepth:45,vibSpeed:9,bits:16,cutoff:10000,volume:60,seed:19},
+ chest:{label:"Chest Unlock",file:"chest_unlock",wave:"triangle",freq:392,slide:300,attack:5,sustain:160,decay:340,duty:50,vibDepth:6,vibSpeed:6,bits:16,cutoff:9000,volume:65,seed:20,coinAt:110}
+};
+var st={p:clone(PRESETS.coin),name:"coin",label:"Coin / Pickup",tab:"json",buf:null};
+function clone(o){var r={};for(var k in o)r[k]=o[k];return r}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- pure-JS synthesis to Float32 PCM ---------- */
+function synth(p){
+ var a=p.attack/1000,s=p.sustain/1000,d=p.decay/1000,dur=Math.max(0.01,a+s+d);
+ var n=Math.ceil(dur*SR),out=new Float32Array(n),rand=rng(p.seed||1);
+ var phase=0,freq=p.freq,lp=0,hold=0,holdT=0,duty=p.duty/100;
+ var alpha=p.cutoff>=20000?1:1-Math.exp(-2*Math.PI*p.cutoff/SR);
+ var levels=Math.pow(2,p.bits-1),vol=p.volume/100;
+ var coinAt=p.coinAt?p.coinAt/1000:-1,switched=false;
+ for(var i=0;i<n;i++){
+  var t=i/SR;
+  if(coinAt>=0&&!switched&&t>=coinAt){freq=p.freq*1.5;switched=true}
+  var f=freq;
+  if(p.vibDepth>0&&p.vibSpeed>0)f*=1+(p.vibDepth/100)*0.5*Math.sin(2*Math.PI*p.vibSpeed*t);
+  if(f<20)f=20;if(f>16000)f=16000;
+  var v;
+  if(p.wave==="noise"){
+   holdT-=f*8;
+   if(holdT<=0){hold=rand()*2-1;holdT+=SR}
+   v=hold;
+  }else{
+   phase+=f/SR;if(phase>=1)phase-=1;
+   if(p.wave==="square")v=phase<duty?1:-1;
+   else if(p.wave==="saw")v=2*phase-1;
+   else if(p.wave==="triangle")v=phase<0.5?4*phase-1:3-4*phase;
+   else v=Math.sin(2*Math.PI*phase);
+  }
+  freq+=p.slide/SR;
+  var env;
+  if(t<a)env=a>0?t/a:1;
+  else if(t<a+s)env=1;
+  else env=d>0?Math.max(0,1-(t-a-s)/d):0;
+  lp+=alpha*(v-lp);
+  var y=lp;
+  if(p.bits<16)y=Math.round(y*levels)/levels;
+  out[i]=y*env*vol;
+ }
+ var fade=Math.min(64,n);
+ for(var j=0;j<fade;j++)out[n-1-j]*=j/fade;
+ return out;
+}
+function peak(b){var m=0;for(var i=0;i<b.length;i++){var x=Math.abs(b[i]);if(x>m)m=x}return m}
+
+/* ---------- 16-bit PCM WAV ---------- */
+function encodeWav(b){
+ var n=b.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+ function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+ ws(0,"RIFF");v.setUint32(4,36+n*2,true);ws(8,"WAVE");ws(12,"fmt ");
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+ ws(36,"data");v.setUint32(40,n*2,true);
+ for(var i=0;i<n;i++){var s=Math.max(-1,Math.min(1,b[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true)}
+ return new Uint8Array(buf);
+}
+
+/* ---------- stored (uncompressed) ZIP ---------- */
+var CRC=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(files){
+ var parts=[],central=[],off=0,cdSize=0;
+ files.forEach(function(f){
+  var name=new TextEncoder().encode(f.name),crc=crc32(f.data),sz=f.data.length;
+  var h=new Uint8Array(30+name.length),hv=new DataView(h.buffer);
+  hv.setUint32(0,0x04034b50,true);hv.setUint16(4,20,true);hv.setUint16(6,0,true);hv.setUint16(8,0,true);
+  hv.setUint16(10,0,true);hv.setUint16(12,0x5c21,true);hv.setUint32(14,crc,true);
+  hv.setUint32(18,sz,true);hv.setUint32(22,sz,true);hv.setUint16(26,name.length,true);hv.setUint16(28,0,true);
+  h.set(name,30);
+  var c=new Uint8Array(46+name.length),cv=new DataView(c.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0,true);cv.setUint16(10,0,true);
+  cv.setUint16(12,0,true);cv.setUint16(14,0x5c21,true);cv.setUint32(16,crc,true);
+  cv.setUint32(20,sz,true);cv.setUint32(24,sz,true);cv.setUint16(28,name.length,true);
+  cv.setUint32(42,off,true);c.set(name,46);
+  parts.push(h,f.data);central.push(c);off+=h.length+sz;cdSize+=c.length;
+ });
+ var e=new Uint8Array(22),ev=new DataView(e.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
+ ev.setUint32(12,cdSize,true);ev.setUint32(16,off,true);
+ return new Blob(parts.concat(central,[e]),{type:"application/zip"});
+}
+
+/* ---------- playback (optional, WAV export never needs it) ---------- */
+var actx=null;
+function play(){
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!actx)actx=new AC();
+  if(actx.state==="suspended")actx.resume();
+  var b=actx.createBuffer(1,st.buf.length,SR);b.getChannelData(0).set(st.buf);
+  var src=actx.createBufferSource();src.buffer=b;src.connect(actx.destination);src.start();
+ }catch(e){}
+}
+
+/* ---------- UI ---------- */
+function status(m){$("status").textContent=m;clearTimeout(status.t);status.t=setTimeout(function(){$("status").textContent=""},3500)}
+function copyText(t,msg){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){status(msg)},function(){fallback(t,msg)})}else fallback(t,msg);
+}
+function fallback(t,msg){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");status(msg)}catch(e){status("Copy failed")}document.body.removeChild(a)}
+function dlBlob(blob,file){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1500);status("Downloaded "+file)}
+function base(){return "pixelforge_"+st.p.file}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")}
+
+var UNITS={freq:" Hz",slide:" Hz/s",attack:" ms",sustain:" ms",decay:" ms",duty:" %",vibDepth:" %",vibSpeed:" Hz",bits:" bit",cutoff:" Hz",volume:" %"};
+function syncControls(){
+ KEYS.forEach(function(k){if(k==="wave"||k==="seed")return;$(k).value=st.p[k];$("v_"+k).textContent=st.p[k]+UNITS[k]});
+ document.querySelectorAll("#waves button").forEach(function(b){b.classList.toggle("active",b.dataset.w===st.p.wave)});
+ document.querySelectorAll("#presets .preset").forEach(function(b){b.classList.toggle("active",b.dataset.p===st.name)});
+}
+function render(doPlay){
+ st.buf=synth(st.p);
+ draw();
+ var ms=Math.round(st.buf.length/SR*1000);
+ $("stDur").textContent=ms+" ms";
+ $("stPeak").textContent=peak(st.buf).toFixed(2);
+ $("stSize").textContent=((44+st.buf.length*2)/1024).toFixed(1)+" KB";
+ $("soundLabel").textContent=st.label+", "+st.p.wave+" wave";
+ renderExport();
+ if(doPlay)play();
+}
+function draw(){
+ var c=$("scope"),x=c.getContext("2d"),W=c.width,H=c.height,b=st.buf,n=b.length;
+ x.fillStyle="#0a0b12";x.fillRect(0,0,W,H);
+ x.fillStyle="#141728";
+ for(var gx=0;gx<W;gx+=20)x.fillRect(gx,0,1,H);
+ for(var gy=0;gy<H;gy+=20)x.fillRect(0,gy,W,1);
+ x.fillStyle="#2a2e47";x.fillRect(0,H/2,W,1);
+ var tot=st.p.attack+st.p.sustain+st.p.decay||1;
+ [st.p.attack,st.p.attack+st.p.sustain].forEach(function(ms){var px=Math.round(ms/tot*(W-1));x.fillStyle="#4a3d8f";for(var yy=0;yy<H;yy+=6)x.fillRect(px,yy,1,3)});
+ x.fillStyle="#3ddc97";
+ var mid=H/2,amp=H/2-10;
+ for(var px2=0;px2<W;px2++){
+  var i0=Math.floor(px2*n/W),i1=Math.max(i0+1,Math.floor((px2+1)*n/W)),mn=0,mx=0;
+  for(var i=i0;i<i1&&i<n;i++){if(b[i]<mn)mn=b[i];if(b[i]>mx)mx=b[i]}
+  var y1=Math.round(mid-mx*amp),y2=Math.round(mid-mn*amp);
+  x.fillRect(px2,y1,1,Math.max(2,y2-y1+1));
+ }
+ x.fillStyle="#ffb547";x.font="12px ui-monospace,Menlo,Consolas,monospace";
+ x.fillText(Math.round(n/SR*1000)+" ms",W-64,16);
+ x.fillText("peak "+peak(b).toFixed(2),8,16);
+}
+function presetJson(){
+ var o={generator:"PixelForge Retro SFX Generator",version:1,name:st.label,file:base()+".wav",sampleRate:SR,params:{}};
+ KEYS.forEach(function(k){o.params[k]=st.p[k]});
+ if(st.p.coinAt)o.params.coinAt=st.p.coinAt;
+ return JSON.stringify(o,null,2);
+}
+function variants(){
+ var out=[{p:clone(st.p),file:base()+"_v1.wav"}],save=clone(st.p),saveName=st.name,saveLabel=st.label;
+ for(var i=2;i<=5;i++){mutate(0.12+i*0.02);out.push({p:clone(st.p),file:base()+"_v"+i+".wav"})}
+ st.p=save;st.name=saveName;st.label=saveLabel;
+ return out;
+}
+function snippet(tab){
+ var f=base()+".wav",key=st.p.file;
+ if(tab==="godot")return "# Godot 4: copy "+f+" into res://sfx/\n"+
+  "extends Node\n\n"+
+  "const SFX_"+key.toUpperCase()+" := preload(\"res://sfx/"+f+"\")\n\n"+
+  "@onready var sfx_player: AudioStreamPlayer = $AudioStreamPlayer\n\n"+
+  "func play_"+key+"() -> void:\n"+
+  "\tsfx_player.stream = SFX_"+key.toUpperCase()+"\n"+
+  "\tsfx_player.play()\n";
+ if(tab==="phaser")return "// Phaser 3: put "+f+" in assets/sfx/\n"+
+  "// in preload()\n"+
+  "this.load.audio('"+key+"', 'assets/sfx/"+f+"');\n\n"+
+  "// anywhere in a Scene, e.g. on coin pickup\n"+
+  "this.sound.play('"+key+"', { volume: 0.8 });\n";
+ if(tab==="unity")return "// Unity C#: import "+f+" into Assets/Audio/ and assign it to the clip field\n"+
+  "using UnityEngine;\n\n"+
+  "public class SfxPlayer : MonoBehaviour\n{\n"+
+  "    [SerializeField] private AudioClip "+key.replace(/_([a-z])/g,function(m,c){return c.toUpperCase()})+"Clip; // "+f+"\n"+
+  "    private AudioSource source;\n\n"+
+  "    void Awake()\n    {\n        source = GetComponent<AudioSource>();\n    }\n\n"+
+  "    public void Play"+key.replace(/(^|_)([a-z])/g,function(m,u,c){return c.toUpperCase()})+"()\n    {\n"+
+  "        source.PlayOneShot("+key.replace(/_([a-z])/g,function(m,c){return c.toUpperCase()})+"Clip);\n    }\n}\n";
+ return presetJson();
+}
+function renderExport(){$("export").textContent=snippet(st.tab)}
+
+function mutate(amount){
+ amount=amount||0.15;
+ var p=st.p,r=Math.random;
+ function j(v,rel,lo,hi){return Math.min(hi,Math.max(lo,v*(1+(r()*2-1)*rel)))}
+ p.freq=Math.round(j(p.freq,amount*2,20,4000));
+ p.slide=Math.round(Math.min(6000,Math.max(-6000,p.slide+(r()*2-1)*amount*3000))/10)*10;
+ p.sustain=Math.round(j(p.sustain+10,amount*2,0,1000));
+ p.decay=Math.round(j(p.decay,amount*2,5,2000));
+ if(p.wave==="square")p.duty=Math.round(j(p.duty,amount,5,95));
+ if(p.coinAt)p.coinAt=Math.round(j(p.coinAt,amount,10,400));
+ p.seed=Math.floor(r()*100000)+1;
+ st.name=null;st.label=st.label.replace(/ \(mutated\)| \(random\)/,"")+" (mutated)";
+}
+function randomize(){
+ var r=Math.random,waves=["square","saw","triangle","sine","noise"];
+ st.p={wave:waves[Math.floor(r()*5)],freq:Math.round(80+r()*1800),slide:Math.round((r()*2-1)*3500/10)*10,
+  attack:Math.round(r()*40),sustain:Math.round(r()*250),decay:Math.round(40+r()*600),duty:Math.round(10+r()*80),
+  vibDepth:r()<0.3?Math.round(r()*50):0,vibSpeed:Math.round(2+r()*16),bits:r()<0.4?Math.round(6+r()*8):16,
+  cutoff:r()<0.5?Math.round((800+r()*12000)/50)*50:20000,volume:Math.round(40+r()*30),seed:Math.floor(r()*100000)+1};
+ st.name=null;st.label="Random SFX";st.p.file="random_sfx";
+}
+
+document.querySelectorAll("#presets .preset").forEach(function(b){b.addEventListener("click",function(){
+ var k=b.dataset.p;st.p=clone(PRESETS[k]);st.name=k;st.label=PRESETS[k].label;syncControls();render(true);
+})});
+$("mutate").addEventListener("click",function(){mutate(0.15);syncControls();render(true)});
+$("random").addEventListener("click",function(){randomize();syncControls();render(true)});
+$("play").addEventListener("click",function(){play()});
+document.querySelectorAll("#waves button").forEach(function(b){b.addEventListener("click",function(){st.p.wave=b.dataset.w;syncControls();render(true)})});
+KEYS.forEach(function(k){
+ if(k==="wave"||k==="seed")return;
+ $(k).addEventListener("input",function(){st.p[k]=parseFloat($(k).value);syncControls();render(false)});
+ $(k).addEventListener("change",function(){play()});
+});
+window.addEventListener("keydown",function(e){if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();play()}});
+document.querySelectorAll("#tabs button").forEach(function(b){b.addEventListener("click",function(){st.tab=b.dataset.tab;document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("active",x===b)});renderExport()})});
+$("copy").addEventListener("click",function(){copyText(snippet(st.tab),"Copied to clipboard")});
+$("download").addEventListener("click",function(){
+ var ext={json:"json",godot:"gd",phaser:"js",unity:"cs"}[st.tab];
+ dlBlob(new Blob([snippet(st.tab)],{type:"text/plain"}),base()+"_"+st.tab+"."+ext);
+});
+$("dlWav").addEventListener("click",function(){dlBlob(new Blob([encodeWav(st.buf)],{type:"audio/wav"}),base()+".wav")});
+$("dlZip").addEventListener("click",function(){
+ var files=variants().map(function(v){return {name:v.file,data:encodeWav(synth(v.p))}});
+ files.push({name:base()+"_variants.json",data:new TextEncoder().encode(variantsJson())});
+ dlBlob(makeZip(files),base()+"_batch_pack.zip");
+});
+function variantsJson(){
+ return JSON.stringify({generator:"PixelForge Retro SFX Generator",sampleRate:SR,variants:variants().map(function(v){var o={file:v.file,params:{}};KEYS.forEach(function(k){o.params[k]=v.p[k]});if(v.p.coinAt)o.params.coinAt=v.p.coinAt;return o})},null,2);
+}
+$("dlJson").addEventListener("click",function(){dlBlob(new Blob([variantsJson()],{type:"application/json"}),base()+"_variants.json")});
+
+window.sfxSynth={state:st,synth:synth,encodeWav:encodeWav,makeZip:makeZip,presets:PRESETS,variants:variants};
+syncControls();render(false);
+})();
+</script>
+</body>
+</html>

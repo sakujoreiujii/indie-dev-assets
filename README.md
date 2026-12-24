@@ -12,6 +12,7 @@ Royalty-free game assets for indie game developers: **16x16 pixel art tilesets a
 > - Free Spritesheet Animation Previewer & Atlas JSON Exporter (Godot .tres, Phaser / TexturePacker .json, CSS @keyframes, 100% client-side): https://sakujoreiujii.github.io/indie-dev-assets/sprite-tester/
 > - Free Tilemap Seam Checker & Palette Extractor (3x3 / 5x5 / 7x7 seamless tiling preview, exact palette, GIMP / Aseprite .gpl, Godot .tres, CSS variables, 100% client-side): https://sakujoreiujii.github.io/indie-dev-assets/palette-tool/
 > - Free Tileset Slicer & Tilemap Exporter (slice any PNG tileset, paint a 16x10 test map, per-tile collision, Godot 4 TileSet .tres, Tiled .tsx, Phaser 3 JSON atlas, 100% client-side): https://sakujoreiujii.github.io/indie-dev-assets/tileset-slicer/
+> - Free Retro 8-Bit & 16-Bit Game SFX Generator (10 one-click presets, Mutate / Randomize, waveform, pitch slide, envelope, duty cycle, vibrato, bitcrush, low-pass filter, live oscilloscope, 16-bit 44.1 kHz WAV, batch ZIP, preset JSON, Godot 4 / Phaser 3 / Unity snippets, 100% client-side): https://sakujoreiujii.github.io/indie-dev-assets/sfx-synth/
 > - Web Audio Music Previews (CyberSynth, ChiptuneForge, CozyFarm): https://sakujoreiujii.github.io/indie-dev-assets/#music
 > - 20-pad SFX Soundboard (ByteForge): https://sakujoreiujii.github.io/indie-dev-assets/#soundboard
 
