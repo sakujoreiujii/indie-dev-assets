@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Playable CozyFarm 16x16 Farming Mini-Demo: Till, Plant, Water, Harvest | samueluzandev</title>
+  <meta name="description" content="Play a live cozy farming mini-demo in your browser, built from the samueluzandev CozyFarm packs: 16x16 farm tileset, animated farmer, crops with 5 growth stages, ByteForge SFX and a CozyFarm 16-bit music loop.">
+  <link rel="icon" href="../samples/covers/cozyfarm-tileset.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cozy">
+  <header class="top">
+    <a class="brand" href="../"><span class="brand-dot"></span>samueluzandev <span class="brand-sub">/ indie dev assets</span></a>
+    <nav class="top-links">
+      <a href="../rpg-demo/">RPG Demo</a>
+      <a href="../platformer-demo/">Platformer Demo</a>
+      <a class="back" href="../">Back to the showcase</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Live playable demo, HTML5 Canvas</p>
+      <h1>Play the Live <span class="accent">CozyFarm 16x16</span> Farming Mini-Demo</h1>
+      <p class="lead">Stroll around your cozy village farm, till the soil, plant turnips, carrots, tomatoes or sunflowers, water them, watch them grow through 5 stages in real time and harvest them for gold coins. Earn enough to unlock the flower patch and the golden watering can upgrade. Every sprite, crop, sound and the music loop come straight from our CozyFarm and ByteForge packs.</p>
+    </section>
+
+    <section class="stage" aria-label="Game">
+      <div class="toolbar" role="group" aria-label="Game options">
+        <div class="stat" id="coin-stat"><img src="assets/icons/021_icon_gold_coin.png" alt="" width="16" height="16"><span>Gold <strong id="coin-count">0</strong></span></div>
+        <div class="stat" id="harvest-stat"><img src="assets/icons/006_icon_basket.png" alt="" width="16" height="16"><span>Harvested <strong id="harvest-count">0</strong></span></div>
+        <div class="toolbar-buttons">
+          <button type="button" class="tool-btn" id="music-btn" aria-pressed="false">&#9835; Music: Off</button>
+          <button type="button" class="tool-btn" id="mute-btn" aria-pressed="false">Sound: On</button>
+          <button type="button" class="tool-btn" id="restart-btn">&#8635; Reset</button>
+        </div>
+      </div>
+
+      <div class="seeds" role="group" aria-label="Choose seeds">
+        <span class="seeds-label">Seeds:</span>
+        <button type="button" class="seed-btn" data-seed="turnip" aria-pressed="true"><img src="assets/tiles/074_item_turnip.png" alt="" width="16" height="16"> Turnip <small>6g</small></button>
+        <button type="button" class="seed-btn" data-seed="carrot" aria-pressed="false"><img src="assets/tiles/073_item_carrot.png" alt="" width="16" height="16"> Carrot <small>9g</small></button>
+        <button type="button" class="seed-btn" data-seed="tomato" aria-pressed="false"><img src="assets/tiles/075_item_tomato.png" alt="" width="16" height="16"> Tomato <small>12g</small></button>
+        <button type="button" class="seed-btn" data-seed="sunflower" aria-pressed="false"><img src="assets/tiles/081_item_sunflower.png" alt="" width="16" height="16"> Sunflower <small>16g</small></button>
+        <span class="seeds-hint">Press 1 to 4 to switch seeds</span>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="game" width="480" height="288" tabindex="0" aria-label="Playable cozy farm canvas. Use arrow keys or WASD to move, Space to till, plant, water or harvest."></canvas>
+        <div class="loading" id="loading">Loading assets...</div>
+      </div>
+
+      <div class="touch" id="touch" aria-label="Touch controls">
+        <div class="dpad">
+          <button type="button" class="tbtn up" data-key="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="tbtn left" data-key="left" aria-label="Move left">&#9664;</button>
+          <button type="button" class="tbtn down" data-key="down" aria-label="Move down">&#9660;</button>
+          <button type="button" class="tbtn right" data-key="right" aria-label="Move right">&#9654;</button>
+        </div>
+        <button type="button" class="tbtn jump" data-key="action" aria-label="Action: till, plant, water or harvest">Action</button>
+      </div>
+
+      <ul class="controls-help">
+        <li><kbd>Arrows</kbd> / <kbd>WASD</kbd> walk</li>
+        <li><kbd>Space</kbd> / <kbd>E</kbd> / <kbd>Enter</kbd> till, plant, water, harvest</li>
+        <li>Click or tap a nearby plot or the market stall</li>
+        <li><kbd>1</kbd> to <kbd>4</kbd> choose seeds</li>
+        <li>Watered crops grow by themselves</li>
+        <li><kbd>R</kbd> reset, <kbd>M</kbd> mute</li>
+      </ul>
+    </section>
+
+    <section class="packs" aria-label="Asset packs used in this demo">
+      <div class="packs-head">
+        <p class="eyebrow">Made with these packs</p>
+        <h2>Get the assets from this demo</h2>
+      </div>
+      <div class="pack-grid">
+        <a class="pack-card bundle" href="https://itch.io/s/247563/ultimate-cozy-farming-sim-bundle" target="_blank" rel="noopener">
+          <img src="../samples/covers/cozyfarm-tileset.png" alt="CozyFarm tileset cover" width="126" height="100" loading="lazy">
+          <div><h3>CozyFarm Bundle (3 Packs)</h3><p>CozyFarm 16x16 tileset, characters and UI, and CozyFarm 16-bit music</p></div>
+          <span class="price">Save 37%</span>
+        </a>
+        <a class="pack-card free" href="https://opengameart.org/content/cozyfarm-16x16-farming-village-free-sample-pack" target="_blank" rel="noopener">
+          <img src="../samples/covers/cozyfarm-free-sample.png" alt="CozyFarm free sample cover" width="126" height="100" loading="lazy">
+          <div><h3>CozyFarm Free Sample on OpenGameArt</h3><p>Free CC-BY 4.0 sample of the cozy farming tileset</p></div>
+          <span class="price">Free</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">
+          <img src="../samples/covers/byteforge-sfx.png" alt="ByteForge Game SFX cover" width="126" height="100" loading="lazy">
+          <div><h3>ByteForge Game SFX</h3><p>315 sound effects, including the till, water and harvest sounds</p></div>
+          <span class="price">$7</span>
+        </a>
+        <a class="pack-card bundle" href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">
+          <img src="../samples/icons/gem_cut_ruby.png" alt="" width="48" height="48" loading="lazy">
+          <div><h3>Complete Indie Dev All-Access Vault</h3><p>15 game asset packs in one bundle</p></div>
+          <span class="price">Save 70%</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Assets by <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">samueluzandev</a>. Commercial use OK, no attribution required.</p>
+  </footer>
+
+  <nav class="bottom-bar" aria-label="Get the assets">
+    <a class="bb bb-primary" href="https://itch.io/s/247563/ultimate-cozy-farming-sim-bundle" target="_blank" rel="noopener">Get CozyFarm Bundle (3 Packs, Save 37%)</a>
+    <a class="bb" href="https://opengameart.org/content/cozyfarm-16x16-farming-village-free-sample-pack" target="_blank" rel="noopener">Free CozyFarm Sample on OpenGameArt</a>
+    <a class="bb bb-amber" href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">All 15 Game Asset Packs (Save 70%)</a>
+    <a class="bb bb-ghost" href="../">Back to Full Showcase</a>
+  </nav>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -250,3 +250,7 @@ h2{margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacin
 .oga-links a:hover{background:rgba(16,185,129,.2);color:#6ee7b7}
 .oga-links a.oga-profile{border-color:var(--line2);background:transparent;color:var(--muted)}
 @media (max-width:860px){.demo-grid{grid-template-columns:1fr}}
+
+/* Three playable demos side by side */
+.demo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.demo-grid{grid-template-columns:1fr}}

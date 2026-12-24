@@ -7,6 +7,7 @@ Royalty-free game assets for indie game developers: **16x16 pixel art tilesets a
 > - Live Interactive Showcase: https://sakujoreiujii.github.io/indie-dev-assets/
 > - Playable 16x16 RPG Demo (built only from these packs): https://sakujoreiujii.github.io/indie-dev-assets/rpg-demo/
 > - Playable 16x16 RetroPlatformer Demo (Forest and Cavern mini-levels): https://sakujoreiujii.github.io/indie-dev-assets/platformer-demo/
+> - Playable CozyFarm 16x16 Farming Demo (till, plant, water, harvest): https://sakujoreiujii.github.io/indie-dev-assets/cozyfarm-demo/
 > - Web Audio Music Previews (CyberSynth, ChiptuneForge, CozyFarm): https://sakujoreiujii.github.io/indie-dev-assets/#music
 > - 20-pad SFX Soundboard (ByteForge): https://sakujoreiujii.github.io/indie-dev-assets/#soundboard
 
@@ -109,5 +110,6 @@ Formats: pixel art and UI as **PNG** (Obsidian HUD also includes **SVG**), audio
 - Showcase: https://sakujoreiujii.github.io/indie-dev-assets/
 - RPG demo: https://sakujoreiujii.github.io/indie-dev-assets/rpg-demo/
 - RetroPlatformer demo: https://sakujoreiujii.github.io/indie-dev-assets/platformer-demo/
+- CozyFarm farming demo: https://sakujoreiujii.github.io/indie-dev-assets/cozyfarm-demo/
 
 Keywords: 16x16 pixel art, RPG tileset, Godot assets, Unity 2D assets, GameMaker sprites, RPG Maker tileset, chiptune music, 16-bit music, game sound effects, pixel VFX, cozy farming assets, sci-fi cyberpunk pixel art, free game assets.
