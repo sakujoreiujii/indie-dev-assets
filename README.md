@@ -9,6 +9,7 @@ Royalty-free game assets for indie game developers: **16x16 pixel art tilesets a
 > - Playable 16x16 RetroPlatformer Demo (Forest and Cavern mini-levels): https://sakujoreiujii.github.io/indie-dev-assets/platformer-demo/
 > - Playable CozyFarm 16x16 Farming Demo (till, plant, water, harvest): https://sakujoreiujii.github.io/indie-dev-assets/cozyfarm-demo/
 > - Playable CyberNeon 16x16 Sci-Fi Action Demo (top-down, collect Energy Cores, blast patrol drones): https://sakujoreiujii.github.io/indie-dev-assets/cyberneon-demo/
+> - Free Spritesheet Animation Previewer & Atlas JSON Exporter (Godot .tres, Phaser / TexturePacker .json, CSS @keyframes, 100% client-side): https://sakujoreiujii.github.io/indie-dev-assets/sprite-tester/
 > - Web Audio Music Previews (CyberSynth, ChiptuneForge, CozyFarm): https://sakujoreiujii.github.io/indie-dev-assets/#music
 > - 20-pad SFX Soundboard (ByteForge): https://sakujoreiujii.github.io/indie-dev-assets/#soundboard
 

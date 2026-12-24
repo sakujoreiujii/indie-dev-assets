@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Spritesheet Animation Previewer &amp; Atlas JSON Exporter | PixelForge Sprite Tester</title>
+<meta name="description" content="Free browser spritesheet animation previewer and atlas exporter for indie game devs. Drop any PNG, set the frame grid, preview at 1 to 30 fps and export Godot SpriteFrames .tres, Phaser / TexturePacker JSON and CSS keyframes. 100% client-side, no upload.">
+<link rel="icon" href="../samples/icons/gem_cut_ruby.png">
+<style>
+:root{--bg:#0e0f17;--panel:#161826;--panel2:#1d2033;--line:#2a2e47;--text:#e8e9f3;--muted:#9aa0bd;--accent:#7c5cff;--amber:#ffb547;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#b9a8ff}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:#11121c}
+.brand{color:var(--text);text-decoration:none;font-weight:700}
+.brand span{color:var(--muted);font-weight:400}
+.top nav{display:flex;flex-wrap:wrap;gap:14px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--text)}
+main{max-width:1240px;margin:0 auto;padding:22px}
+h1{font-size:28px;margin:6px 0 6px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:820px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--amber);margin:0}
+.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.samples .lbl{color:var(--muted);font-size:13px;margin-right:4px}
+button,.filebtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 12px}
+button:hover,.filebtn:hover{border-color:var(--accent)}
+button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.drop{border:2px dashed #3a3f63;border-radius:10px;padding:10px;text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px;transition:.15s}
+.drop.over{border-color:var(--ok);background:#13261f}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.stage{min-height:300px;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:auto;padding:16px;background:#0a0b12}
+.stage.light{background:#f2f2f6}
+.stage.check{background-color:#cfcfd6;background-image:linear-gradient(45deg,#a9a9b3 25%,transparent 25%),linear-gradient(-45deg,#a9a9b3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#a9a9b3 75%),linear-gradient(-45deg,transparent 75%,#a9a9b3 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.sheetwrap{margin-top:12px;overflow:auto;background:#0a0b12;border-radius:10px;padding:8px;max-height:420px}
+#sheet{image-rendering:pixelated;display:block}
+.ctrl h2,.exp h2{font-size:15px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+input[type=number],select{font:inherit;background:#0f1019;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:6px 8px;width:100%}
+input[type=range]{width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:5px 10px;font-size:13px}
+.checks{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.info{font-size:12px;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.exp{margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.expactions{display:flex;gap:8px;margin:8px 0}
+pre{margin:0;background:#0a0b12;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:340px;overflow:auto;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6d8ea;white-space:pre}
+.status{font-size:12px;color:var(--ok);min-height:18px}
+footer.bar{margin-top:26px;border-top:1px solid var(--line);padding:14px 22px 22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;font-size:13px;color:var(--muted)}
+footer.bar a{text-decoration:none}
+footer.bar a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">samueluzandev <span>/ indie dev assets</span></a>
+  <nav>
+    <a href="../">Showcase</a>
+    <a href="../rpg-demo/">RPG Demo</a>
+    <a href="../platformer-demo/">Platformer Demo</a>
+    <a href="../cozyfarm-demo/">CozyFarm Demo</a>
+    <a href="../cyberneon-demo/">CyberNeon Demo</a>
+    <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">itch.io Store</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Free browser tool, 100% client-side, no upload</p>
+  <h1>PixelForge Spritesheet Animation Previewer &amp; Atlas Exporter</h1>
+  <p class="lead">Drop any PNG spritesheet, set the frame size, preview the animation at the speed you want, then export ready-to-paste Godot 4 <code>SpriteFrames</code> <code>.tres</code>, Phaser / TexturePacker atlas <code>.json</code> and CSS <code>@keyframes</code>. Your files never leave your browser.</p>
+
+  <div class="samples">
+    <span class="lbl">Try a built-in sample:</span>
+    <button class="sample" data-sample="rpg">PixelForge RPG</button>
+    <button class="sample" data-sample="platformer">RetroPlatformer Hero Run</button>
+    <button class="sample" data-sample="cozy">CozyFarm Farmer</button>
+    <button class="sample" data-sample="cyber">CyberNeon Runner</button>
+    <label class="filebtn">Open PNG<input id="file" type="file" accept="image/png,image/*" hidden></label>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="drop" id="drop">Drag and drop a PNG spritesheet anywhere here, or use Open PNG.</div>
+      <div class="toolbar">
+        <button id="play">Pause</button>
+        <button id="prev" title="Previous frame">&#9664; Step</button>
+        <button id="next" title="Next frame">Step &#9654;</button>
+        <span id="frameLabel">Frame 1 / 1</span>
+        <span id="sheetLabel" style="margin-left:auto"></span>
+      </div>
+      <div class="stage check" id="stage"><canvas id="view" width="16" height="16"></canvas></div>
+      <div class="sheetwrap"><canvas id="sheet" width="16" height="16"></canvas></div>
+    </section>
+
+    <aside class="panel ctrl">
+      <h2>Frame grid</h2>
+      <div class="row">
+        <label class="f">Frame width
+          <select id="fwPreset"><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option><option value="custom">Custom</option></select>
+        </label>
+        <label class="f">Custom width
+          <input id="fwCustom" type="number" min="1" max="2048" value="16">
+        </label>
+        <label class="f">Frame height
+          <select id="fhPreset"><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option><option value="custom">Custom</option></select>
+        </label>
+        <label class="f">Custom height
+          <input id="fhCustom" type="number" min="1" max="2048" value="16">
+        </label>
+        <label class="f">Columns<input id="cols" type="number" min="1" value="1"></label>
+        <label class="f">Rows<input id="rows" type="number" min="1" value="1"></label>
+        <label class="f">First frame<input id="first" type="number" min="0" value="0"></label>
+        <label class="f">Last frame<input id="last" type="number" min="0" value="0"></label>
+      </div>
+      <label class="f">FPS: <span id="fpsVal">8</span><input id="fps" type="range" min="1" max="30" value="8"></label>
+      <label class="f" style="margin-top:8px">Zoom: <span id="zoomVal">6</span>x<input id="zoom" type="range" min="1" max="8" value="6"></label>
+      <h2 style="margin-top:14px">Background</h2>
+      <div class="seg" id="bgSeg">
+        <button data-bg="dark">Dark</button>
+        <button data-bg="light">Light</button>
+        <button data-bg="check" class="active">Checkerboard</button>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="grid" checked> Show grid overlay on sheet</label>
+        <label><input type="checkbox" id="loop" checked> Loop animation</label>
+      </div>
+      <div class="info" id="info">No sheet loaded.</div>
+    </aside>
+  </div>
+
+  <section class="panel exp">
+    <h2>1-click exports</h2>
+    <div class="tabs" id="tabs">
+      <button data-tab="godot" class="active">Godot 4 .tres (SpriteFrames)</button>
+      <button data-tab="phaser">Phaser / TexturePacker .json</button>
+      <button data-tab="css">CSS @keyframes</button>
+    </div>
+    <div class="expactions">
+      <button id="copy">Copy</button>
+      <button id="download">Download</button>
+      <span class="status" id="status"></span>
+    </div>
+    <pre id="export" aria-label="Export preview"></pre>
+  </section>
+</main>
+<footer class="bar">
+  <span>Free tool by samueluzandev.</span>
+  <a href="../">Full Showcase &amp; 4 Playable Demos</a>
+  <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">More 16x16 pixel art packs on itch.io</a>
+  <a href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">All-Access Vault: 15 packs, 70% off</a>
+</footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SAMPLES={
+  rpg:{name:"PixelForge RPG characters",src:"../rpg-demo/assets/characters_sheet.png",fw:16,fh:16,first:0,last:9},
+  platformer:{name:"RetroPlatformer hero run",src:"../platformer-demo/assets/hero/hero_run_strip_1x.png",fw:24,fh:24},
+  cozy:{name:"CozyFarm farmer walk (built from demo frames)",fw:16,fh:16,frames:["002","003","004","005","008","009","010","011","014","015","016","017","020","021","022","023"].map(function(n){return "../cozyfarm-demo/assets/farmer/"+n+"_farmer_straw_hat_walk_"+({0:"down",1:"left",2:"right",3:"up"})[Math.floor(["002","003","004","005","008","009","010","011","014","015","016","017","020","021","022","023"].indexOf(n)/4)]+"_f"+(["002","003","004","005","008","009","010","011","014","015","016","017","020","021","022","023"].indexOf(n)%4)+".png"})},
+  cyber:{name:"CyberNeon runner walk (built from demo frames)",fw:16,fh:16,frames:[].concat.apply([],["down","left","right","up"].map(function(d){return [1,2,3,4].map(function(f){return "../cyberneon-demo/assets/chars/cyber_runner/cyber_runner_walk_"+d+"_f"+f+".png"})}))}
+};
+var st={img:null,name:"spritesheet.png",fw:16,fh:16,cols:1,rows:1,first:0,last:0,fps:8,zoom:6,grid:true,loop:true,playing:true,frame:0,acc:0,last_t:0,tab:"godot",bg:"check"};
+var view=$("view"),sheet=$("sheet"),vctx=view.getContext("2d"),sctx=sheet.getContext("2d");
+
+function loadImage(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("load "+src))};i.src=src})}
+
+function setSize(fw,fh){
+  st.fw=fw;st.fh=fh;
+  ["fw","fh"].forEach(function(k){var v=k==="fw"?fw:fh;var p=$(k+"Preset");p.value=["16","24","32","48","64"].indexOf(String(v))>=0?String(v):"custom";$(k+"Custom").value=v});
+}
+function recompute(keepRange){
+  if(!st.img)return;
+  st.cols=Math.max(1,Math.floor(st.img.width/st.fw));
+  st.rows=Math.max(1,Math.floor(st.img.height/st.fh));
+  $("cols").value=st.cols;$("rows").value=st.rows;
+  var total=st.cols*st.rows;
+  if(!keepRange){st.first=0;st.last=total-1}
+  st.first=Math.min(Math.max(0,st.first),total-1);
+  st.last=Math.min(Math.max(st.first,st.last),total-1);
+  $("first").value=st.first;$("last").value=st.last;
+  st.frame=Math.min(Math.max(st.frame,st.first),st.last);
+}
+function afterLoad(img,name,opt){
+  st.img=img;st.name=name;
+  setSize(opt.fw||16,opt.fh||16);
+  var total=Math.max(1,Math.floor(img.width/st.fw))*Math.max(1,Math.floor(img.height/st.fh));
+  st.first=opt.first||0;st.last=(opt.last!=null)?opt.last:total-1;st.frame=st.first;
+  recompute(true);render();updateExports();
+  $("sheetLabel").textContent=name+" ("+img.width+"x"+img.height+" px)";
+}
+function loadSample(key){
+  var s=SAMPLES[key];if(!s)return;
+  document.querySelectorAll(".sample").forEach(function(b){b.classList.toggle("active",b.dataset.sample===key)});
+  if(s.src){loadImage(s.src).then(function(img){afterLoad(img,s.src.split("/").pop(),s)})}
+  else{
+    Promise.all(s.frames.map(loadImage)).then(function(imgs){
+      var per=imgs.length/4,c=document.createElement("canvas");
+      c.width=imgs[0].width*per;c.height=imgs[0].height*4;
+      var x=c.getContext("2d");
+      imgs.forEach(function(im,i){x.drawImage(im,(i%per)*imgs[0].width,Math.floor(i/per)*imgs[0].height)});
+      afterLoad(c,key==="cozy"?"cozyfarm_farmer_walk_sheet.png":"cyberneon_runner_walk_sheet.png",s);
+    });
+  }
+}
+function loadFile(file){
+  if(!file)return;
+  var url=URL.createObjectURL(file);
+  loadImage(url).then(function(img){document.querySelectorAll(".sample").forEach(function(b){b.classList.remove("active")});afterLoad(img,file.name,{fw:st.fw,fh:st.fh})});
+}
+function frameRect(i){return {x:(i%st.cols)*st.fw,y:Math.floor(i/st.cols)*st.fh,w:st.fw,h:st.fh}}
+function drawView(){
+  if(!st.img)return;
+  var z=st.zoom;view.width=st.fw*z;view.height=st.fh*z;
+  vctx.imageSmoothingEnabled=false;vctx.clearRect(0,0,view.width,view.height);
+  var r=frameRect(st.frame);
+  vctx.drawImage(st.img,r.x,r.y,r.w,r.h,0,0,view.width,view.height);
+  $("frameLabel").textContent="Frame "+(st.frame+1)+" / "+(st.cols*st.rows)+(st.last>st.first||st.first>0?" (range "+st.first+" to "+st.last+")":"");
+}
+function drawSheet(){
+  if(!st.img)return;
+  var z=Math.max(1,Math.min(4,Math.floor(760/st.img.width)||1));
+  sheet.width=st.img.width*z;sheet.height=st.img.height*z;
+  sctx.imageSmoothingEnabled=false;sctx.clearRect(0,0,sheet.width,sheet.height);
+  sctx.drawImage(st.img,0,0,sheet.width,sheet.height);
+  if(st.grid){
+    sctx.strokeStyle="rgba(124,92,255,.85)";sctx.lineWidth=1;
+    for(var c=0;c<=st.cols;c++){var x=Math.round(c*st.fw*z)+.5;sctx.beginPath();sctx.moveTo(x,0);sctx.lineTo(x,st.rows*st.fh*z);sctx.stroke()}
+    for(var r=0;r<=st.rows;r++){var y=Math.round(r*st.fh*z)+.5;sctx.beginPath();sctx.moveTo(0,y);sctx.lineTo(st.cols*st.fw*z,y);sctx.stroke()}
+  }
+  for(var i=st.first;i<=st.last;i++){var fr=frameRect(i);sctx.fillStyle="rgba(61,220,151,.18)";sctx.fillRect(fr.x*z,fr.y*z,fr.w*z,fr.h*z)}
+  var cur=frameRect(st.frame);sctx.strokeStyle="#ffb547";sctx.lineWidth=2;sctx.strokeRect(cur.x*z+1,cur.y*z+1,cur.w*z-2,cur.h*z-2);
+  $("info").textContent="Sheet "+st.img.width+"x"+st.img.height+" px, frame "+st.fw+"x"+st.fh+" px, "+st.cols+" columns x "+st.rows+" rows = "+(st.cols*st.rows)+" frames.";
+}
+function render(){drawView();drawSheet()}
+function tick(t){
+  if(st.playing&&st.img){
+    if(!st.last_t)st.last_t=t;
+    st.acc+=t-st.last_t;
+    var step=1000/st.fps;
+    if(st.acc>=step){
+      var n=Math.floor(st.acc/step);st.acc-=n*step;
+      for(var k=0;k<n;k++){
+        if(st.frame>=st.last){if(st.loop)st.frame=st.first;else{st.playing=false;$("play").textContent="Play";break}}
+        else st.frame++;
+      }
+      render();
+    }
+  }
+  st.last_t=t;
+  requestAnimationFrame(tick);
+}
+function step(d){st.playing=false;$("play").textContent="Play";var len=st.last-st.first+1;st.frame=st.first+((st.frame-st.first+d)%len+len)%len;render()}
+
+// exports
+function pad(n){return String(n).padStart(3,"0")}
+function baseName(){return st.name.replace(/\.[^.]+$/,"")}
+function range(){var a=[];for(var i=st.first;i<=st.last;i++)a.push(i);return a}
+function godot(){
+  var idx=range(),L=['[gd_resource type="SpriteFrames" load_steps='+(idx.length+2)+' format=3]','','[ext_resource type="Texture2D" path="res://'+st.name+'" id="1_sheet"]',''];
+  idx.forEach(function(i){var r=frameRect(i);L.push('[sub_resource type="AtlasTexture" id="AtlasTexture_'+pad(i)+'"]','atlas = ExtResource("1_sheet")','region = Rect2('+r.x+', '+r.y+', '+r.w+', '+r.h+')','')});
+  L.push('[resource]','animations = [{','"frames": [');
+  idx.forEach(function(i,k){L.push('{','"duration": 1.0,','"texture": SubResource("AtlasTexture_'+pad(i)+'")','}'+(k<idx.length-1?",":""))});
+  L.push('],','"loop": '+(st.loop?"true":"false")+',','"name": &"'+baseName().replace(/[^A-Za-z0-9_]/g,"_")+'",','"speed": '+st.fps.toFixed(1),'}]','');
+  return L.join("\n");
+}
+function phaser(){
+  var frames={},total=st.cols*st.rows;
+  for(var i=0;i<total;i++){var r=frameRect(i);frames[baseName()+"_"+pad(i)]={frame:{x:r.x,y:r.y,w:r.w,h:r.h},rotated:false,trimmed:false,spriteSourceSize:{x:0,y:0,w:r.w,h:r.h},sourceSize:{w:r.w,h:r.h}}}
+  return JSON.stringify({frames:frames,meta:{app:"PixelForge Spritesheet Tool (samueluzandev)",version:"1.0",image:st.name,format:"RGBA8888",size:{w:st.img?st.img.width:0,h:st.img?st.img.height:0},scale:"1",animation:{fps:st.fps,from:st.first,to:st.last}}},null,2);
+}
+function css(){
+  var idx=range(),n=idx.length,dur=(n/st.fps).toFixed(3).replace(/\.?0+$/,""),cls="."+baseName().replace(/[^A-Za-z0-9_-]/g,"-");
+  var L=["/* "+n+" frames at "+st.fps+" fps */",cls+" {","  width: "+st.fw+"px;","  height: "+st.fh+"px;","  background: url('"+st.name+"') no-repeat;","  image-rendering: pixelated;","  animation: "+cls.slice(1)+"-play "+dur+"s steps(1, end) "+(st.loop?"infinite":"1 forwards")+";","}",""];
+  var singleRow=idx.every(function(i){return Math.floor(i/st.cols)===Math.floor(idx[0]/st.cols)})&&idx.every(function(i,k){return k===0||i===idx[k-1]+1});
+  L.push("@keyframes "+cls.slice(1)+"-play {");
+  if(singleRow&&n>1){
+    var a=frameRect(idx[0]),b={x:a.x+n*st.fw,y:a.y};
+    L=["/* "+n+" frames at "+st.fps+" fps */",cls+" {","  width: "+st.fw+"px;","  height: "+st.fh+"px;","  background: url('"+st.name+"') "+(-a.x)+"px "+(-a.y)+"px no-repeat;","  image-rendering: pixelated;","  animation: "+cls.slice(1)+"-play "+dur+"s steps("+n+") "+(st.loop?"infinite":"1 forwards")+";","}","","@keyframes "+cls.slice(1)+"-play {","  from { background-position: "+(-a.x)+"px "+(-a.y)+"px; }","  to   { background-position: "+(-b.x)+"px "+(-a.y)+"px; }","}"];
+  }else{
+    idx.forEach(function(i,k){var r=frameRect(i);L.push("  "+(k*100/n).toFixed(3).replace(/\.?0+$/,"")+"% { background-position: "+(-r.x)+"px "+(-r.y)+"px; }")});
+    L.push("}");
+  }
+  L.push("","/* Optional upscale, keep pixels crisp */",cls+".x4 { transform: scale(4); transform-origin: top left; }");
+  return L.join("\n");
+}
+function currentExport(){return st.tab==="godot"?godot():st.tab==="phaser"?phaser():css()}
+function updateExports(){$("export").textContent=st.img?currentExport():""}
+function ext(){return st.tab==="godot"?".tres":st.tab==="phaser"?".json":".css"}
+
+// events
+document.querySelectorAll(".sample").forEach(function(b){b.addEventListener("click",function(){loadSample(b.dataset.sample)})});
+$("file").addEventListener("change",function(e){loadFile(e.target.files[0])});
+var drop=$("drop");
+["dragenter","dragover"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();if(ev==="drop"||e.target===document.body)drop.classList.remove("over")})});
+document.addEventListener("drop",function(e){drop.classList.remove("over");var f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&/^image\//.test(f.type))loadFile(f)});
+["fw","fh"].forEach(function(k){
+  $(k+"Preset").addEventListener("change",function(){var v=this.value==="custom"?parseInt($(k+"Custom").value,10)||16:parseInt(this.value,10);if(k==="fw")st.fw=v;else st.fh=v;$(k+"Custom").value=v;recompute(false);render();updateExports()});
+  $(k+"Custom").addEventListener("input",function(){var v=Math.max(1,parseInt(this.value,10)||1);$(k+"Preset").value="custom";if(k==="fw")st.fw=v;else st.fh=v;recompute(false);render();updateExports()});
+});
+["cols","rows"].forEach(function(k){$(k).addEventListener("change",function(){
+  if(!st.img)return;var v=Math.max(1,parseInt(this.value,10)||1);
+  if(k==="cols"){st.fw=Math.max(1,Math.floor(st.img.width/v));setSize(st.fw,st.fh)}else{st.fh=Math.max(1,Math.floor(st.img.height/v));setSize(st.fw,st.fh)}
+  recompute(false);render();updateExports()})});
+["first","last"].forEach(function(k){$(k).addEventListener("change",function(){st[k]=parseInt(this.value,10)||0;recompute(true);st.frame=st.first;render();updateExports()})});
+$("fps").addEventListener("input",function(){st.fps=parseInt(this.value,10);$("fpsVal").textContent=st.fps;updateExports()});
+$("zoom").addEventListener("input",function(){st.zoom=parseInt(this.value,10);$("zoomVal").textContent=st.zoom;drawView()});
+$("grid").addEventListener("change",function(){st.grid=this.checked;drawSheet()});
+$("loop").addEventListener("change",function(){st.loop=this.checked;updateExports()});
+$("play").addEventListener("click",function(){st.playing=!st.playing;this.textContent=st.playing?"Pause":"Play"});
+$("prev").addEventListener("click",function(){step(-1)});
+$("next").addEventListener("click",function(){step(1)});
+document.querySelectorAll("#bgSeg button").forEach(function(b){b.addEventListener("click",function(){st.bg=b.dataset.bg;document.querySelectorAll("#bgSeg button").forEach(function(x){x.classList.toggle("active",x===b)});var s=$("stage");s.className="stage "+(st.bg==="check"?"check":st.bg)})});
+document.querySelectorAll("#tabs button").forEach(function(b){b.addEventListener("click",function(){st.tab=b.dataset.tab;document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("active",x===b)});updateExports()})});
+$("copy").addEventListener("click",function(){var t=currentExport();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("status").textContent="Copied to clipboard."},function(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();$("status").textContent="Copied to clipboard."})});
+$("download").addEventListener("click",function(){var blob=new Blob([currentExport()],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=baseName()+(st.tab==="phaser"?"_atlas":st.tab==="godot"?"_spriteframes":"_anim")+ext();document.body.appendChild(a);a.click();a.remove();$("status").textContent="Downloaded "+a.download+"."});
+sheet.addEventListener("click",function(e){if(!st.img)return;var b=sheet.getBoundingClientRect(),z=sheet.width/st.img.width;var x=(e.clientX-b.left)*(sheet.width/b.width)/z,y=(e.clientY-b.top)*(sheet.height/b.height)/z;var i=Math.floor(y/st.fh)*st.cols+Math.floor(x/st.fw);if(i>=0&&i<st.cols*st.rows){st.frame=i;st.playing=false;$("play").textContent="Play";render()}});
+document.addEventListener("keydown",function(e){if(/input|select|textarea/i.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();$("play").click()}else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
+
+window.spriteTester={state:st,exports:{godot:godot,phaser:phaser,css:css}};
+loadSample("rpg");
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
