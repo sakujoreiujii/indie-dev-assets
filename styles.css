@@ -163,7 +163,7 @@ h2{margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacin
 .music-head h2{font-size:clamp(24px,3vw,34px)}
 .music-links{display:flex;gap:10px;flex-wrap:wrap}
 .music-links .btn{padding:10px 16px;font-size:14px}
-.music-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.music-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .music-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .12s}
 .music-card:hover{border-color:var(--cyan)}
 .music-card.playing{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
@@ -215,3 +215,12 @@ h2{margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacin
 @media (max-width:600px){
   .btn-play{white-space:normal;text-align:center;max-width:100%}
 }
+
+/* Flagship All-Access Vault bundle */
+.bundle-flagship{grid-column:1 / -1;border:2px solid var(--amber);box-shadow:0 0 0 1px rgba(245,158,11,.25),0 12px 32px rgba(0,0,0,.35);background:linear-gradient(135deg,var(--panel),#1d1a12)}
+.bundle-covers.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bundle-meta-flag{color:var(--amber);border-color:var(--amber)}
+.bundle-desc{margin:0;color:var(--muted);font-size:14px}
+.bundle-cta{align-self:flex-start;margin-top:6px}
+@media (max-width:1000px){.music-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.music-grid{grid-template-columns:1fr}}

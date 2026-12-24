@@ -61,6 +61,7 @@
     el.addEventListener('mouseup', () => set('hover'));
   });
   // Music preview mini-player (Web Audio API: each 25 s preview is fetched once, on first play, and decoded into an AudioBuffer)
+  // 4 previews: CyberSynth x2 (Neon Rain Title, Cyber Combat Protocol), ChiptuneForge x1 (Hearthstone Town), CozyFarm Acoustic x1 (Spring Meadows)
   const musicCards = [...document.querySelectorAll('.music-card')];
   const musicNow = document.getElementById('music-now');
   const previews = new Map();
