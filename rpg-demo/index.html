@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Playable 16x16 RPG Mini-Demo + ChiptuneForge Music Player | samueluzandev</title>
+  <meta name="description" content="Play a live 16x16 pixel art RPG demo in your browser, built entirely from the samueluzandev RPG asset packs: OverworldForge, DungeonForge, PixelForge Characters, ChiptuneForge music, PixelForge RPG Icons and ByteForge SFX.">
+  <link rel="icon" href="../samples/icons/gem_cut_ruby.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../"><span class="brand-dot"></span>samueluzandev <span class="brand-sub">/ indie dev assets</span></a>
+    <a class="back" href="../">Back to the showcase</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Live playable demo</p>
+      <h1>Play the Live <span class="accent">16x16 RPG</span> Asset Demo</h1>
+      <p class="lead">Every tile, character, icon, sound and music loop below comes straight from our matching RPG packs. Walk the village, enter the cave, open the treasure chest and fight the crypt monsters.</p>
+    </section>
+
+    <section class="music-bar" aria-label="ChiptuneForge music player">
+      <div class="music-label">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><strong>ChiptuneForge 16-Bit</strong><small id="music-status">Music muted. Pick a track to play.</small></span>
+      </div>
+      <div class="music-buttons" role="group" aria-label="Music tracks">
+        <button type="button" class="track-btn" data-track="town" aria-pressed="false"><span class="note" aria-hidden="true">&#9835;</span> Hearthstone Town</button>
+        <button type="button" class="track-btn" data-track="crypt" aria-pressed="false"><span class="note" aria-hidden="true">&#9835;</span> Stone Crypt Dungeon</button>
+        <button type="button" class="track-btn" data-track="battle" aria-pressed="false"><span class="note" aria-hidden="true">&#9835;</span> Skirmish Battle</button>
+        <button type="button" class="track-btn mute-btn" id="mute-btn" aria-pressed="true">Muted</button>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Game">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="game" width="384" height="224" tabindex="0" aria-label="Playable RPG canvas. Use WASD or arrow keys to move, Space to attack."></canvas>
+        <div class="loading" id="loading">Loading assets...</div>
+      </div>
+
+      <div class="touch" id="touch" aria-label="Touch controls">
+        <div class="dpad">
+          <button type="button" class="dbtn up" data-dir="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="dbtn left" data-dir="left" aria-label="Move left">&#9664;</button>
+          <button type="button" class="dbtn right" data-dir="right" aria-label="Move right">&#9654;</button>
+          <button type="button" class="dbtn down" data-dir="down" aria-label="Move down">&#9660;</button>
+        </div>
+        <div class="touch-hint">D-pad to move</div>
+        <button type="button" class="attack-btn" id="attack-btn" aria-label="Attack">Attack</button>
+      </div>
+
+      <ul class="controls-help">
+        <li><kbd>WASD</kbd> / <kbd>Arrows</kbd> move</li>
+        <li><kbd>Space</kbd> or click the game to swing your sword</li>
+        <li>Walk into the chest to open it</li>
+        <li>Walk into the cave or the stairs to change scene</li>
+        <li>Bump into villagers to talk</li>
+      </ul>
+    </section>
+
+    <section class="packs" aria-label="Asset packs used in this demo">
+      <div class="packs-head">
+        <p class="eyebrow">Made with these packs</p>
+        <h2>Get the assets from this demo</h2>
+        <p class="muted">All packs share the same PixelForge 32 palette, so tilesets, characters, icons and effects match perfectly.</p>
+      </div>
+      <div class="pack-grid">
+        <a class="pack-card free" href="https://samueluzandev.itch.io/pixelforge-16x16-rpg-free-sample" target="_blank" rel="noopener">
+          <img src="assets/icons/chest_open_treasure.png" alt="" width="48" height="48">
+          <div><h3>Free 16x16 RPG Sample Pack</h3><p>Tiles, characters, icons and SFX to try the style</p></div>
+          <span class="price">Free</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/dungeonforge-16x16-rpg-tileset" target="_blank" rel="noopener">
+          <img src="assets/icons/key_gold.png" alt="" width="48" height="48">
+          <div><h3>DungeonForge 16x16</h3><p>Stone crypt tileset used in the dungeon scene</p></div>
+          <span class="price">$8</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/overworldforge-16x16-rpg-tileset" target="_blank" rel="noopener">
+          <img src="assets/icons/gem_cut_ruby.png" alt="" width="48" height="48">
+          <div><h3>OverworldForge 16x16</h3><p>Village, forest, paths and cave entrance tiles</p></div>
+          <span class="price">$8</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/pixelforge-characters-16x16" target="_blank" rel="noopener">
+          <img src="assets/icons/sword_steel.png" alt="" width="48" height="48">
+          <div><h3>PixelForge Characters 16x16</h3><p>Animated knight, villagers, slime, skeleton and VFX</p></div>
+          <span class="price">$9</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">
+          <img src="assets/icons/heart_full.png" alt="" width="48" height="48">
+          <div><h3>ChiptuneForge 16-Bit</h3><p>14 loopable retro RPG music tracks, WAV and OGG</p></div>
+          <span class="price">$7</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/pixelforge-rpg-icons" target="_blank" rel="noopener">
+          <img src="assets/icons/coin_gold.png" alt="" width="48" height="48">
+          <div><h3>PixelForge RPG Icons</h3><p>394 pixel art icons, including the chest loot</p></div>
+          <span class="price">$6</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">
+          <img src="assets/icons/potion_round_health.png" alt="" width="48" height="48">
+          <div><h3>ByteForge Game SFX</h3><p>315 sound effects: sword swing, chest, coins</p></div>
+          <span class="price">$7</span>
+        </a>
+        <a class="pack-card store" href="https://samueluzandev.itch.io" target="_blank" rel="noopener">
+          <img src="../samples/icons/gem_cut_ruby.png" alt="" width="48" height="48">
+          <div><h3>samueluzandev Storefront</h3><p>See every pack, bundle and free download on itch.io</p></div>
+          <span class="price">Visit</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Assets by <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">samueluzandev</a>. Commercial use OK, no attribution required.</p>
+  </footer>
+  <script src="game.js"></script>
+</body>
+</html>

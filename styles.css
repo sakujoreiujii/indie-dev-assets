@@ -142,3 +142,16 @@ h2{margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacin
   .hud-demo,.ui-grid{grid-template-columns:1fr}
   .store-grid{grid-template-columns:1fr}
 }
+
+/* Playable RPG demo banner */
+.rpg-demo-banner{max-width:1180px;margin:28px auto 0;padding:0 24px}
+.rpg-demo-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid rgba(245,158,11,.45);border-radius:18px;padding:24px 28px;
+  background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(34,211,238,.08) 60%,rgba(21,28,44,.9))}
+.rpg-demo-text{flex:1 1 420px}
+.rpg-demo-text h2{margin:0 0 6px;font-size:clamp(24px,3vw,34px)}
+.rpg-demo-text .muted{margin:0 0 12px}
+.rpg-demo-links{display:flex;flex-wrap:wrap;gap:8px}
+.rpg-demo-links a{font-size:13px;font-weight:700;text-decoration:none;color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;background:rgba(11,15,23,.5)}
+.rpg-demo-links a:hover{border-color:var(--amber);color:var(--amber)}
+.btn-play{background:var(--amber);color:#2a1a02;font-size:17px;padding:16px 26px;box-shadow:0 10px 30px rgba(245,158,11,.28)}
+.free-actions{display:flex;gap:10px;flex-wrap:wrap}
