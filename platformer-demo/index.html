@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Playable 16x16 RetroPlatformer Mini-Demo: Forest and Cavern Levels | samueluzandev</title>
+  <meta name="description" content="Play a live 60fps 16x16 retro platformer demo in your browser, built from the samueluzandev RetroPlatformer pack: animated hero, forest and cavern tilesets, parallax backgrounds, patrol enemies, coins, PixelVFX effects, ByteForge SFX and a ChiptuneForge music loop.">
+  <link rel="icon" href="../samples/icons/gem_cut_ruby.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../"><span class="brand-dot"></span>samueluzandev <span class="brand-sub">/ indie dev assets</span></a>
+    <nav class="top-links">
+      <a href="../rpg-demo/">RPG Demo</a>
+      <a class="back" href="../">Back to the showcase</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Live playable demo, 60fps HTML5 Canvas</p>
+      <h1>Play the Live <span class="accent">16x16 RetroPlatformer</span> Mini-Demo</h1>
+      <p class="lead">Run, double jump, stomp slimes, skeletons and beetles, dodge spikes and bats, and grab every coin across two mini-levels: the Emerald Forest, then the Ancient Cavern. Every sprite, tile, effect, sound and the music loop come straight from our matching asset packs.</p>
+    </section>
+
+    <section class="stage" aria-label="Game">
+      <div class="toolbar" role="group" aria-label="Game options">
+        <div class="stat" id="coin-stat"><img src="assets/props/coin_icon.png" alt="" width="16" height="16"><span>Coins <strong id="coin-count">0</strong> / <span id="coin-total">0</span></span></div>
+        <div class="stat" id="level-stat"><span id="level-name">Level 1: Emerald Forest</span></div>
+        <div class="toolbar-buttons">
+          <button type="button" class="tool-btn" id="music-btn" aria-pressed="false">&#9835; Music: Off</button>
+          <button type="button" class="tool-btn" id="mute-btn" aria-pressed="false">Sound: On</button>
+          <button type="button" class="tool-btn" id="restart-btn">&#8635; Restart</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="game" width="320" height="180" tabindex="0" aria-label="Playable platformer canvas. Use arrow keys or WASD to move, Space to jump."></canvas>
+        <div class="loading" id="loading">Loading assets...</div>
+      </div>
+
+      <div class="touch" id="touch" aria-label="Touch controls">
+        <div class="touch-move">
+          <button type="button" class="tbtn" data-key="left" aria-label="Move left">&#9664;</button>
+          <button type="button" class="tbtn" data-key="right" aria-label="Move right">&#9654;</button>
+        </div>
+        <button type="button" class="tbtn jump" data-key="jump" aria-label="Jump">Jump</button>
+      </div>
+
+      <ul class="controls-help">
+        <li><kbd>Arrows</kbd> / <kbd>WASD</kbd> move</li>
+        <li><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>Up</kbd> jump, press again in the air to double jump</li>
+        <li>Land on enemies to stomp them</li>
+        <li><kbd>R</kbd> restart, <kbd>M</kbd> mute</li>
+        <li>Reach the exit door to go to the next level</li>
+      </ul>
+    </section>
+
+    <section class="packs" aria-label="Asset packs used in this demo">
+      <div class="packs-head">
+        <p class="eyebrow">Made with these packs</p>
+        <h2>Get the assets from this demo</h2>
+      </div>
+      <div class="pack-grid">
+        <a class="pack-card" href="https://samueluzandev.itch.io/retroplatformer-16x16-action-metroidvania" target="_blank" rel="noopener">
+          <img src="../samples/covers/retroplatformer.png" alt="RetroPlatformer 16x16 cover" width="126" height="100" loading="lazy">
+          <div><h3>RetroPlatformer 16x16 Full Pack</h3><p>Hero, enemies, forest and cavern tilesets, parallax backgrounds, props and HUD</p></div>
+          <span class="price">$9</span>
+        </a>
+        <a class="pack-card free" href="https://opengameart.org/content/retroplatformer-16x16-action-metroidvania-free-sample-pack" target="_blank" rel="noopener">
+          <img src="../samples/covers/retroplatformer.png" alt="RetroPlatformer free sample cover" width="126" height="100" loading="lazy">
+          <div><h3>RetroPlatformer Free Sample on OpenGameArt</h3><p>Free CC-BY 4.0 sample of the platformer pack</p></div>
+          <span class="price">Free</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/pixelvfx-combat-magic-effects" target="_blank" rel="noopener">
+          <img src="../samples/covers/pixelvfx.png" alt="PixelVFX cover" width="126" height="100" loading="lazy">
+          <div><h3>PixelVFX Combat and Magic Effects</h3><p>Coin sparkles, hit flashes and dust puffs used in this demo</p></div>
+          <span class="price">VFX</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">
+          <img src="../samples/covers/byteforge-sfx.png" alt="ByteForge Game SFX cover" width="126" height="100" loading="lazy">
+          <div><h3>ByteForge Game SFX</h3><p>315 sound effects, including the jump, coin and hit sounds</p></div>
+          <span class="price">$7</span>
+        </a>
+        <a class="pack-card" href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">
+          <img src="../samples/covers/chiptuneforge.png" alt="ChiptuneForge 16-Bit cover" width="126" height="100" loading="lazy">
+          <div><h3>ChiptuneForge 16-Bit Music</h3><p>14 loopable chiptune tracks, including Enchanted Forest</p></div>
+          <span class="price">$7</span>
+        </a>
+        <a class="pack-card bundle" href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">
+          <img src="../samples/icons/gem_cut_ruby.png" alt="" width="48" height="48" loading="lazy">
+          <div><h3>Complete Indie Dev All-Access Vault</h3><p>15 game asset packs in one bundle</p></div>
+          <span class="price">Save 70%</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Assets by <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">samueluzandev</a>. Commercial use OK, no attribution required.</p>
+  </footer>
+
+  <nav class="bottom-bar" aria-label="Get the assets">
+    <a class="bb bb-primary" href="https://samueluzandev.itch.io/retroplatformer-16x16-action-metroidvania" target="_blank" rel="noopener">Get RetroPlatformer Full Pack ($9)</a>
+    <a class="bb" href="https://opengameart.org/content/retroplatformer-16x16-action-metroidvania-free-sample-pack" target="_blank" rel="noopener">Download Free Sample on OpenGameArt</a>
+    <a class="bb bb-amber" href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">All 15 Game Asset Packs (Save 70%)</a>
+    <a class="bb bb-ghost" href="../">Back to Full Showcase</a>
+  </nav>
+
+  <script src="game.js"></script>
+</body>
+</html>

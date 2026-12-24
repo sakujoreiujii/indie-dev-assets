@@ -6,6 +6,7 @@ Royalty-free game assets for indie game developers: **16x16 pixel art tilesets a
 >
 > - Live Interactive Showcase: https://sakujoreiujii.github.io/indie-dev-assets/
 > - Playable 16x16 RPG Demo (built only from these packs): https://sakujoreiujii.github.io/indie-dev-assets/rpg-demo/
+> - Playable 16x16 RetroPlatformer Demo (Forest and Cavern mini-levels): https://sakujoreiujii.github.io/indie-dev-assets/platformer-demo/
 > - Web Audio Music Previews (CyberSynth, ChiptuneForge, CozyFarm): https://sakujoreiujii.github.io/indie-dev-assets/#music
 > - 20-pad SFX Soundboard (ByteForge): https://sakujoreiujii.github.io/indie-dev-assets/#soundboard
 
@@ -94,10 +95,19 @@ Formats: pixel art and UI as **PNG** (Obsidian HUD also includes **SVG**), audio
 - Do not resell or redistribute the assets as-is or in another asset pack.
 - The exact license text is included with each download on itch.io and takes precedence.
 
+
+## Free CC-BY Samples on OpenGameArt
+
+- RetroPlatformer 16x16 Action Metroidvania Free Sample Pack: https://opengameart.org/content/retroplatformer-16x16-action-metroidvania-free-sample-pack
+- PixelForge 16x16 RPG Free Sample Pack: https://opengameart.org/content/pixelforge-16x16-rpg-free-sample-pack-tiles-characters-icons-sfx
+- CozyFarm 16x16 Farming Village Free Sample Pack: https://opengameart.org/content/cozyfarm-16x16-farming-village-free-sample-pack
+- samueluzandev profile on OpenGameArt: https://opengameart.org/users/samueluzandev
+
 ## Links
 
 - Store: https://samueluzandev.itch.io/
 - Showcase: https://sakujoreiujii.github.io/indie-dev-assets/
 - RPG demo: https://sakujoreiujii.github.io/indie-dev-assets/rpg-demo/
+- RetroPlatformer demo: https://sakujoreiujii.github.io/indie-dev-assets/platformer-demo/
 
 Keywords: 16x16 pixel art, RPG tileset, Godot assets, Unity 2D assets, GameMaker sprites, RPG Maker tileset, chiptune music, 16-bit music, game sound effects, pixel VFX, cozy farming assets, sci-fi cyberpunk pixel art, free game assets.
