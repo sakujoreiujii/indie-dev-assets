@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Tilemap Seam Checker &amp; Palette Extractor | PixelForge Tile Tool</title>
+<meta name="description" content="Free browser tilemap seam checker and exact palette extractor for indie game devs. Drop any PNG tile, preview a seamless 3x3, 5x5 or 7x7 tiling, extract up to 64 colors and export GIMP / Aseprite .gpl, Godot .tres and CSS variables. 100% client-side, no upload.">
+<link rel="icon" href="../samples/icons/gem_cut_ruby.png">
+<style>
+:root{--bg:#0e0f17;--panel:#161826;--panel2:#1d2033;--line:#2a2e47;--text:#e8e9f3;--muted:#9aa0bd;--accent:#7c5cff;--amber:#ffb547;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#b9a8ff}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:#11121c}
+.brand{color:var(--text);text-decoration:none;font-weight:700}
+.brand span{color:var(--muted);font-weight:400}
+.top nav{display:flex;flex-wrap:wrap;gap:14px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--text)}
+main{max-width:1240px;margin:0 auto;padding:22px}
+h1{font-size:28px;margin:6px 0}
+h2{font-size:16px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:860px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--amber);margin:0}
+.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.samples .lbl{color:var(--muted);font-size:13px;margin-right:4px}
+button,.filebtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 12px}
+button:hover,.filebtn:hover{border-color:var(--accent)}
+button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.drop{border:2px dashed #3a3f63;border-radius:10px;padding:10px;text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.drop.over{border-color:var(--ok);background:#13261f}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.toolbar .sp{margin-left:auto}
+.stage{min-height:320px;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:auto;padding:16px;background:#0a0b12}
+.stage.light{background:#f2f2f6}
+.stage.check{background-color:#cfcfd6;background-image:linear-gradient(45deg,#a9a9b3 25%,transparent 25%),linear-gradient(-45deg,#a9a9b3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#a9a9b3 75%),linear-gradient(-45deg,transparent 75%,#a9a9b3 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.srcwrap{display:flex;gap:12px;align-items:center;margin-top:12px;background:#0a0b12;border-radius:10px;padding:8px;font-size:13px;color:var(--muted);overflow:auto}
+#src{image-rendering:pixelated;cursor:crosshair}
+.ctrl label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.ctrl input[type=number],.ctrl select{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+.ctrl input[type=range]{width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{padding:5px 10px;font-size:13px}
+.checks{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);margin:6px 0 10px}
+.info{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.pal{margin-top:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.sw{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--panel2);padding:0;text-align:left}
+.sw i{display:block;height:40px}
+.sw span{display:block;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:4px 6px}
+.sw small{display:block;color:var(--muted);font:11px/1.3 system-ui,sans-serif}
+.exp{margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.expactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.status{font-size:13px;color:var(--ok)}
+pre{margin:0;background:#0a0b12;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:320px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+footer.bar{margin-top:26px;border-top:1px solid var(--line);padding:14px 22px 22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;font-size:13px;color:var(--muted)}
+footer.bar a{text-decoration:none}
+footer.bar a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">samueluzandev <span>/ indie dev assets</span></a>
+  <nav>
+    <a href="../">Showcase</a>
+    <a href="../sprite-tester/">Spritesheet Tool</a>
+    <a href="../rpg-demo/">RPG Demo</a>
+    <a href="../platformer-demo/">Platformer Demo</a>
+    <a href="../cozyfarm-demo/">CozyFarm Demo</a>
+    <a href="../cyberneon-demo/">CyberNeon Demo</a>
+    <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">itch.io Store</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Free browser tool, 100% client-side, no upload</p>
+  <h1>PixelForge Tilemap Seam Checker &amp; Palette Extractor</h1>
+  <p class="lead">Drop any PNG tile or sprite, preview it as a crisp repeating grid, and spot broken seams in seconds. Then extract the exact colors of your art and export a GIMP / Aseprite <code>.gpl</code> palette, a Godot <code>.tres</code> palette with a hex array, or CSS <code>:root</code> variables. Your files never leave your browser.</p>
+
+  <div class="samples">
+    <span class="lbl">Try a built-in sample tile:</span>
+    <button class="sample" data-sample="rpg">PixelForge RPG Grass</button>
+    <button class="sample" data-sample="platformer">RetroPlatformer Dirt</button>
+    <button class="sample" data-sample="cozy">CozyFarm Grass</button>
+    <button class="sample" data-sample="cyber">CyberNeon Grate</button>
+    <label class="filebtn">Open PNG<input id="file" type="file" accept="image/png,image/*" hidden></label>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="drop" id="drop">Drag and drop a PNG tile anywhere on this page, or use Open PNG.</div>
+      <div class="toolbar">
+        <span>Grid:</span>
+        <div class="seg" id="gridSeg" style="margin:0"><button data-n="3" class="active">3x3</button><button data-n="5">5x5</button><button data-n="7">7x7</button></div>
+        <span class="sp" id="tileLabel"></span>
+      </div>
+      <div class="stage check" id="stage"><canvas id="view" width="16" height="16"></canvas></div>
+      <div class="srcwrap"><canvas id="src" width="16" height="16"></canvas><span id="srcLabel">Source image. If it is a tileset, set the tile size on the right and click a tile to check it.</span></div>
+    </section>
+
+    <aside class="panel ctrl">
+      <h2>Tile region</h2>
+      <div class="checks"><label><input type="checkbox" id="useRegion"> Pick one tile from a tileset</label></div>
+      <div class="row">
+        <label class="f">Tile width<input id="tw" type="number" min="1" max="2048" value="16"></label>
+        <label class="f">Tile height<input id="th" type="number" min="1" max="2048" value="16"></label>
+        <label class="f">Column<input id="tc" type="number" min="0" value="0"></label>
+        <label class="f">Row<input id="tr" type="number" min="0" value="0"></label>
+      </div>
+      <label class="f">Zoom: <span id="zoomVal">4</span>x<input id="zoom" type="range" min="1" max="6" value="4"></label>
+      <h2 style="margin-top:10px">Background</h2>
+      <div class="seg" id="bgSeg">
+        <button data-bg="dark">Dark</button>
+        <button data-bg="light">Light</button>
+        <button data-bg="check" class="active">Checkerboard</button>
+      </div>
+      <div class="checks"><label><input type="checkbox" id="seams"> Show seam gridlines</label></div>
+      <div class="info" id="info">No tile loaded.</div>
+    </aside>
+  </div>
+
+  <section class="panel pal">
+    <h2>Exact color palette <span id="palCount" style="color:var(--muted);font-weight:400"></span></h2>
+    <p class="lead" style="font-size:13px;margin-bottom:10px">Sorted by frequency over all opaque pixels of the tile. Click a swatch to copy its <code>#RRGGBB</code> value.</p>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section class="panel exp">
+    <h2>1-click exports</h2>
+    <div class="tabs" id="tabs">
+      <button data-tab="gpl" class="active">GIMP / Aseprite .gpl</button>
+      <button data-tab="godot">Godot .tres / Hex Array</button>
+      <button data-tab="css">CSS :root Variables</button>
+    </div>
+    <div class="expactions">
+      <button id="copy">Copy</button>
+      <button id="download">Download</button>
+      <span class="status" id="status"></span>
+    </div>
+    <pre id="export" aria-label="Export preview"></pre>
+  </section>
+</main>
+<footer class="bar">
+  <span>Free tool by samueluzandev.</span>
+  <a href="../">Full Showcase &amp; 4 Playable Demos</a>
+  <a href="../sprite-tester/">Spritesheet Previewer</a>
+  <a href="https://samueluzandev.itch.io" target="_blank" rel="noopener">More 16x16 pixel art packs on itch.io</a>
+  <a href="https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs" target="_blank" rel="noopener">All-Access Vault: 15 packs, 70% off</a>
+</footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SAMPLES={
+  rpg:{file:"pixelforge_rpg_grass.png",name:"PixelForge RPG grass",src:"../rpg-demo/assets/overworld_tileset.png",region:true,tw:16,th:16,c:0,r:0},
+  platformer:{file:"retroplatformer_dirt.png",name:"RetroPlatformer dirt",src:"../platformer-demo/assets/tiles/emerald_forest_tileset_16x16_1x.png",region:true,tw:16,th:16,c:0,r:1},
+  cozy:{file:"cozyfarm_grass.png",name:"CozyFarm grass",src:"../cozyfarm-demo/assets/tiles/000_grass_plain.png",region:false},
+  cyber:{file:"cyberneon_grate.png",name:"CyberNeon dark grate",src:"../cyberneon-demo/assets/tiles/floor_grate_grid_dark.png",region:false}
+};
+var st={img:null,name:"tile",grid:3,zoom:4,bg:"check",seams:false,region:false,tw:16,th:16,c:0,r:0,palette:[],total:0,pixels:0,tab:"gpl"};
+var view=$("view"),vctx=view.getContext("2d"),src=$("src"),sctx=src.getContext("2d");
+var tile=document.createElement("canvas"),tctx=tile.getContext("2d",{willReadFrequently:true});
+
+function loadImage(u){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("load "+u))};i.src=u})}
+function hex(r,g,b){return "#"+[r,g,b].map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("").toUpperCase()}
+
+function region(){
+  var W=st.img.width,H=st.img.height;
+  if(!st.region)return {x:0,y:0,w:W,h:H};
+  var cols=Math.max(1,Math.floor(W/st.tw)),rows=Math.max(1,Math.floor(H/st.th));
+  st.c=Math.min(Math.max(0,st.c),cols-1);st.r=Math.min(Math.max(0,st.r),rows-1);
+  return {x:st.c*st.tw,y:st.r*st.th,w:Math.min(st.tw,W-st.c*st.tw),h:Math.min(st.th,H-st.r*st.th),cols:cols,rows:rows};
+}
+
+function extract(){
+  var d=tctx.getImageData(0,0,tile.width,tile.height).data,m=new Map(),px=0;
+  for(var i=0;i<d.length;i+=4){
+    if(d[i+3]===0)continue;
+    px++;
+    var k=(d[i]<<16)|(d[i+1]<<8)|d[i+2];
+    var e=m.get(k);
+    if(e)e.n++;else m.set(k,{r:d[i],g:d[i+1],b:d[i+2],n:1});
+  }
+  var all=Array.from(m.values()).sort(function(a,b){return b.n-a.n||((a.r<<16|a.g<<8|a.b)-(b.r<<16|b.g<<8|b.b))});
+  st.total=all.length;st.pixels=px;
+  st.palette=all.slice(0,64).map(function(e){return {hex:hex(e.r,e.g,e.b),r:e.r,g:e.g,b:e.b,n:e.n}});
+}
+
+function renderSwatches(){
+  var box=$("swatches");box.innerHTML="";
+  st.palette.forEach(function(p){
+    var b=document.createElement("button");b.className="sw";b.title="Copy "+p.hex;b.dataset.hex=p.hex;
+    var pct=st.pixels?(p.n*100/st.pixels):0;
+    b.innerHTML="<i style='background:"+p.hex+"'></i><span>"+p.hex+"<small>"+p.n+" px, "+(pct<0.1&&pct>0?"<0.1":pct.toFixed(1))+"%</small></span>";
+    b.addEventListener("click",function(){copyText(p.hex,"Copied "+p.hex)});
+    box.appendChild(b);
+  });
+  $("palCount").textContent=st.palette.length?"("+st.total+" unique color"+(st.total>1?"s":"")+(st.total>64?", showing the 64 most used":"")+")":"";
+}
+
+function drawTiling(){
+  var n=st.grid,z=st.zoom,w=tile.width,h=tile.height;
+  view.width=w*n*z;view.height=h*n*z;
+  vctx.imageSmoothingEnabled=false;
+  vctx.clearRect(0,0,view.width,view.height);
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)vctx.drawImage(tile,x*w*z,y*h*z,w*z,h*z);
+  if(st.seams){
+    vctx.save();vctx.globalAlpha=.55;vctx.strokeStyle="#ff3b6b";vctx.lineWidth=1;
+    for(var i=1;i<n;i++){
+      vctx.beginPath();vctx.moveTo(i*w*z+.5,0);vctx.lineTo(i*w*z+.5,view.height);vctx.stroke();
+      vctx.beginPath();vctx.moveTo(0,i*h*z+.5);vctx.lineTo(view.width,i*h*z+.5);vctx.stroke();
+    }
+    vctx.restore();
+  }
+}
+
+function drawSource(){
+  if(!st.img)return;
+  var z=Math.max(1,Math.min(4,Math.floor(256/Math.max(st.img.width,st.img.height))||1));
+  src.width=st.img.width*z;src.height=st.img.height*z;
+  sctx.imageSmoothingEnabled=false;sctx.clearRect(0,0,src.width,src.height);
+  sctx.drawImage(st.img,0,0,src.width,src.height);
+  if(st.region){
+    var g=region();
+    sctx.strokeStyle="#ffb547";sctx.lineWidth=2;sctx.strokeRect(g.x*z+1,g.y*z+1,g.w*z-2,g.h*z-2);
+  }
+  src.dataset.zoom=z;
+}
+
+function update(){
+  if(!st.img)return;
+  var g=region();
+  $("tc").value=st.c;$("tr").value=st.r;
+  tile.width=g.w;tile.height=g.h;
+  tctx.clearRect(0,0,g.w,g.h);tctx.drawImage(st.img,g.x,g.y,g.w,g.h,0,0,g.w,g.h);
+  extract();renderSwatches();drawTiling();drawSource();
+  $("tileLabel").textContent=st.name+", tile "+g.w+"x"+g.h+" px";
+  $("info").textContent="Source "+st.img.width+"x"+st.img.height+" px. Checked tile "+g.w+"x"+g.h+" px at ("+g.x+", "+g.y+"). "+st.pixels+" opaque pixels, "+st.total+" unique colors.";
+  $("zoomVal").textContent=st.zoom;
+  renderExport();
+}
+
+function base(){return st.name.replace(/\.[^.]+$/,"")||"tile"}
+function exports(){
+  var P=st.palette,b=base();
+  var gpl=["GIMP Palette","Name: "+b,"Columns: 8","#"].concat(P.map(function(p){return [p.r,p.g,p.b].map(function(v){return ("   "+v).slice(-3)}).join(" ")+"\t"+p.hex})).join("\n")+"\n";
+  var cols=P.map(function(p){return [p.r/255,p.g/255,p.b/255,1].map(function(v){return (+v.toFixed(6)).toString()}).join(", ")}).join(", ");
+  var godot=['[gd_resource type="Palette" format=3]','','[resource]','colors = PackedColorArray('+cols+')','','# Hex array','# ['+P.map(function(p){return '"'+p.hex+'"'}).join(", ")+']'].join("\n")+"\n";
+  var css=[":root {"].concat(P.map(function(p,i){return "  --"+b.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+"-"+(i+1)+": "+p.hex+";"})).concat(["}"]).join("\n")+"\n";
+  return {
+    gpl:{text:gpl,file:b+".gpl",mime:"text/plain"},
+    godot:{text:godot,file:b+"_palette.tres",mime:"text/plain"},
+    css:{text:css,file:b+"_palette.css",mime:"text/css"}
+  };
+}
+function renderExport(){if(!st.img)return;$("export").textContent=exports()[st.tab].text}
+
+function status(msg){$("status").textContent=msg;clearTimeout(status.t);status.t=setTimeout(function(){$("status").textContent=""},2200)}
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){status(msg)},function(){fallback(t,msg)})}else fallback(t,msg);
+}
+function fallback(t,msg){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");status(msg)}catch(e){status("Copy failed")}document.body.removeChild(a)}
+
+function useImage(img,name,opt){
+  st.img=img;st.name=name||"tile.png";opt=opt||{};
+  st.region=!!opt.region;st.tw=opt.tw||16;st.th=opt.th||16;st.c=opt.c||0;st.r=opt.r||0;
+  if(!opt.region&&img.width<=64&&img.height<=64){st.tw=img.width;st.th=img.height}
+  $("useRegion").checked=st.region;$("tw").value=st.tw;$("th").value=st.th;
+  update();
+}
+function loadSample(k){
+  var s=SAMPLES[k];if(!s)return;
+  loadImage(s.src).then(function(img){
+    useImage(img,s.file,s);
+    document.querySelectorAll(".sample").forEach(function(b){b.classList.toggle("active",b.dataset.sample===k)});
+  }).catch(function(){$("info").textContent="Could not load the sample."});
+}
+function loadFile(f){
+  if(!f||!/^image\//.test(f.type)){$("info").textContent="Please choose a PNG image.";return}
+  var u=URL.createObjectURL(f);
+  loadImage(u).then(function(img){useImage(img,f.name,{region:false});document.querySelectorAll(".sample").forEach(function(b){b.classList.remove("active")});URL.revokeObjectURL(u)}).catch(function(){$("info").textContent="Could not read this image."});
+}
+
+document.querySelectorAll(".sample").forEach(function(b){b.addEventListener("click",function(){loadSample(b.dataset.sample)})});
+$("file").addEventListener("change",function(e){loadFile(e.target.files[0]);e.target.value=""});
+var dragN=0;
+window.addEventListener("dragenter",function(e){e.preventDefault();dragN++;$("drop").classList.add("over")});
+window.addEventListener("dragover",function(e){e.preventDefault()});
+window.addEventListener("dragleave",function(e){e.preventDefault();if(--dragN<=0){dragN=0;$("drop").classList.remove("over")}});
+window.addEventListener("drop",function(e){e.preventDefault();dragN=0;$("drop").classList.remove("over");if(e.dataTransfer&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])});
+
+document.querySelectorAll("#gridSeg button").forEach(function(b){b.addEventListener("click",function(){st.grid=+b.dataset.n;document.querySelectorAll("#gridSeg button").forEach(function(x){x.classList.toggle("active",x===b)});drawTiling()})});
+$("zoom").addEventListener("input",function(){st.zoom=+$("zoom").value;$("zoomVal").textContent=st.zoom;drawTiling()});
+document.querySelectorAll("#bgSeg button").forEach(function(b){b.addEventListener("click",function(){st.bg=b.dataset.bg;document.querySelectorAll("#bgSeg button").forEach(function(x){x.classList.toggle("active",x===b)});$("stage").className="stage"+(st.bg==="dark"?"":" "+st.bg)})});
+$("seams").addEventListener("change",function(){st.seams=$("seams").checked;drawTiling()});
+$("useRegion").addEventListener("change",function(){st.region=$("useRegion").checked;update()});
+["tw","th","tc","tr"].forEach(function(id){$(id).addEventListener("input",function(){
+  st.tw=Math.max(1,+$("tw").value||16);st.th=Math.max(1,+$("th").value||16);st.c=Math.max(0,+$("tc").value||0);st.r=Math.max(0,+$("tr").value||0);
+  if(!st.region){st.region=true;$("useRegion").checked=true}
+  update();
+})});
+src.addEventListener("click",function(e){
+  if(!st.img)return;
+  var rc=src.getBoundingClientRect(),z=+src.dataset.zoom||1;
+  var x=(e.clientX-rc.left)*src.width/rc.width/z,y=(e.clientY-rc.top)*src.height/rc.height/z;
+  if(!st.region){st.region=true;$("useRegion").checked=true}
+  st.c=Math.floor(x/st.tw);st.r=Math.floor(y/st.th);update();
+});
+document.querySelectorAll("#tabs button").forEach(function(b){b.addEventListener("click",function(){st.tab=b.dataset.tab;document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("active",x===b)});renderExport()})});
+$("copy").addEventListener("click",function(){if(st.img)copyText(exports()[st.tab].text,"Copied to clipboard")});
+$("download").addEventListener("click",function(){
+  if(!st.img)return;var e=exports()[st.tab],a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([e.text],{type:e.mime}));a.download=e.file;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000);status("Downloaded "+e.file);
+});
+window.paletteTool={state:st};
+loadSample("rpg");
+})();
+</script>
+</body>
+</html>
