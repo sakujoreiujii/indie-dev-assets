@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indie Dev Assets by samueluzandev: Soundboard, Pixel Icons & Sci-Fi UI</title>
+  <meta name="description" content="Interactive demo of free and paid indie game assets by samueluzandev: play 20 sound effects, browse 30 pixel art RPG icons and preview the Obsidian HUD sci-fi UI kit.">
+  <link rel="icon" href="samples/icons/gem_cut_ruby.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="brand-dot"></span>samueluzandev <span class="brand-sub">/ indie dev assets</span></a>
+      <div class="nav-links">
+        <a href="#soundboard">Soundboard</a>
+        <a href="#icons">Pixel Icons</a>
+        <a href="#ui">Sci-Fi UI</a>
+        <a href="#store">Store</a>
+      </div>
+    </nav>
+    <div class="hero-inner" id="top">
+      <p class="eyebrow">Free samples + full commercial packs</p>
+      <h1>Game assets you can <span class="accent">hear</span>, <span class="accent-amber">see</span> and ship today</h1>
+      <p class="lead">Click the soundboard to play real sound effects, zoom the pixel art icons, and preview the dark sci-fi UI kit. Everything below is a free sample from the full packs on itch.io.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" data-freelink>Download the Free Starter Pack</a>
+        <a class="btn btn-ghost" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" target="_blank" rel="noopener">Visit the itch.io store</a>
+      </div>
+      <ul class="stats">
+        <li><strong>394</strong><span>pixel RPG icons</span></li>
+        <li><strong>315</strong><span>sound effects</span></li>
+        <li><strong>177</strong><span>sci-fi UI assets</span></li>
+        <li><strong>4</strong><span>paid packs live</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="soundboard" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ByteForge Game SFX</p>
+          <h2>Interactive Soundboard</h2>
+          <p class="muted">20 free samples, 2 from each of the 10 categories. Click a pad to play it instantly.</p>
+        </div>
+        <label class="volume">Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+      </div>
+      <div class="sfx-grid" id="sfx-grid">
+        <button class="sfx-btn" type="button" data-src="samples/sfx/ui_click_soft.ogg" aria-label="Play UI Click Soft"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">UI Click Soft</span><span class="sfx-cat">UI Menus</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/ui_confirm_chime.ogg" aria-label="Play UI Confirm Chime"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">UI Confirm Chime</span><span class="sfx-cat">UI Menus</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/coin_single.ogg" aria-label="Play Coin Single"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Coin Single</span><span class="sfx-cat">Coins Pickups Loot</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/chest_open.ogg" aria-label="Play Chest Open"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Chest Open</span><span class="sfx-cat">Coins Pickups Loot</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/laser_pew_classic.ogg" aria-label="Play Laser Pew Classic"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Laser Pew Classic</span><span class="sfx-cat">Lasers SciFi Weapons</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/shield_hit.ogg" aria-label="Play Shield Hit"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Shield Hit</span><span class="sfx-cat">Lasers SciFi Weapons</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/explosion_medium.ogg" aria-label="Play Explosion Medium"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Explosion Medium</span><span class="sfx-cat">Explosions Impacts</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/metal_clang.ogg" aria-label="Play Metal Clang"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Metal Clang</span><span class="sfx-cat">Explosions Impacts</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/sword_swing_fast.ogg" aria-label="Play Sword Swing Fast"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Sword Swing Fast</span><span class="sfx-cat">Combat Melee Magic</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/fireball_cast.ogg" aria-label="Play Fireball Cast"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Fireball Cast</span><span class="sfx-cat">Combat Melee Magic</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/jump.ogg" aria-label="Play Jump"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Jump</span><span class="sfx-cat">Movement Footsteps</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/footstep_grass_1.ogg" aria-label="Play Footstep Grass 1"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Footstep Grass 1</span><span class="sfx-cat">Movement Footsteps</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/chip_coin.ogg" aria-label="Play Chip Coin"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Chip Coin</span><span class="sfx-cat">Retro 8Bit 16Bit</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/chip_jump.ogg" aria-label="Play Chip Jump"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Chip Jump</span><span class="sfx-cat">Retro 8Bit 16Bit</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/puzzle_correct.ogg" aria-label="Play Puzzle Correct"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Puzzle Correct</span><span class="sfx-cat">Alerts Timers Puzzles</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/countdown_beep.ogg" aria-label="Play Countdown Beep"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Countdown Beep</span><span class="sfx-cat">Alerts Timers Puzzles</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/water_splash.ogg" aria-label="Play Water Splash"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Water Splash</span><span class="sfx-cat">Nature Environment</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/thunder_crack.ogg" aria-label="Play Thunder Crack"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Thunder Crack</span><span class="sfx-cat">Nature Environment</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/level_up_arpeggio.ogg" aria-label="Play Level Up Arpeggio"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Level Up Arpeggio</span><span class="sfx-cat">Character Reactions</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="sfx-btn" type="button" data-src="samples/sfx/hurt_grunt.ogg" aria-label="Play Hurt Grunt"><span class="play-ico" aria-hidden="true"></span><span class="sfx-meta"><span class="sfx-name">Hurt Grunt</span><span class="sfx-cat">Character Reactions</span></span><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      </div>
+      <p class="now-playing" id="now-playing" aria-live="polite">Tip: click any pad to hear the sound.</p>
+      <div class="cta-strip">
+        <div><strong>ByteForge Game SFX</strong><span>315 royalty-free sound effects in WAV + OGG, 10 categories</span></div>
+        <a class="btn btn-buy" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">Get all 315 sounds for $7</a>
+      </div>
+    </section>
+
+    <section id="icons" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PixelForge RPG Icons</p>
+          <h2>Pixel Icon Gallery</h2>
+          <p class="muted">30 free samples, 3 from each of the 10 categories, shown with crisp nearest-neighbor scaling.</p>
+        </div>
+        <div class="zoom-toggle" role="group" aria-label="Zoom level">
+          <button type="button" class="zoom-btn active" data-zoom="2" aria-pressed="true">2x</button>
+          <button type="button" class="zoom-btn" data-zoom="4" aria-pressed="false">4x</button>
+        </div>
+      </div>
+      <div class="icon-grid zoom-2" id="icon-grid">
+        <figure class="icon-card" data-cat="Swords Blades"><div class="icon-box"><img src="samples/icons/sword_steel.png" alt="Sword Steel pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Sword Steel</figcaption></figure>
+        <figure class="icon-card" data-cat="Swords Blades"><div class="icon-box"><img src="samples/icons/dagger_mithril.png" alt="Dagger Mithril pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Dagger Mithril</figcaption></figure>
+        <figure class="icon-card" data-cat="Swords Blades"><div class="icon-box"><img src="samples/icons/battleaxe_iron.png" alt="Battleaxe Iron pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Battleaxe Iron</figcaption></figure>
+        <figure class="icon-card" data-cat="Bows Staves Wands"><div class="icon-box"><img src="samples/icons/bow_recurve_oak.png" alt="Bow Recurve Oak pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Bow Recurve Oak</figcaption></figure>
+        <figure class="icon-card" data-cat="Bows Staves Wands"><div class="icon-box"><img src="samples/icons/staff_emerald.png" alt="Staff Emerald pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Staff Emerald</figcaption></figure>
+        <figure class="icon-card" data-cat="Bows Staves Wands"><div class="icon-box"><img src="samples/icons/wand_ruby.png" alt="Wand Ruby pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Wand Ruby</figcaption></figure>
+        <figure class="icon-card" data-cat="Armor Shields"><div class="icon-box"><img src="samples/icons/helmet_knight_steel.png" alt="Helmet Knight Steel pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Helmet Knight Steel</figcaption></figure>
+        <figure class="icon-card" data-cat="Armor Shields"><div class="icon-box"><img src="samples/icons/shield_heater_gold.png" alt="Shield Heater Gold pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Shield Heater Gold</figcaption></figure>
+        <figure class="icon-card" data-cat="Armor Shields"><div class="icon-box"><img src="samples/icons/breastplate_iron.png" alt="Breastplate Iron pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Breastplate Iron</figcaption></figure>
+        <figure class="icon-card" data-cat="Potions Elixirs"><div class="icon-box"><img src="samples/icons/potion_round_health.png" alt="Potion Round Health pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Potion Round Health</figcaption></figure>
+        <figure class="icon-card" data-cat="Potions Elixirs"><div class="icon-box"><img src="samples/icons/potion_round_mana.png" alt="Potion Round Mana pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Potion Round Mana</figcaption></figure>
+        <figure class="icon-card" data-cat="Potions Elixirs"><div class="icon-box"><img src="samples/icons/flask_elixir.png" alt="Flask Elixir pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Flask Elixir</figcaption></figure>
+        <figure class="icon-card" data-cat="Food Ingredients"><div class="icon-box"><img src="samples/icons/apple_red.png" alt="Apple Red pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Apple Red</figcaption></figure>
+        <figure class="icon-card" data-cat="Food Ingredients"><div class="icon-box"><img src="samples/icons/bread_loaf.png" alt="Bread Loaf pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Bread Loaf</figcaption></figure>
+        <figure class="icon-card" data-cat="Food Ingredients"><div class="icon-box"><img src="samples/icons/drumstick.png" alt="Drumstick pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Drumstick</figcaption></figure>
+        <figure class="icon-card" data-cat="Gems Coins Loot"><div class="icon-box"><img src="samples/icons/coin_gold.png" alt="Coin Gold pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Coin Gold</figcaption></figure>
+        <figure class="icon-card" data-cat="Gems Coins Loot"><div class="icon-box"><img src="samples/icons/gem_cut_ruby.png" alt="Gem Cut Ruby pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Gem Cut Ruby</figcaption></figure>
+        <figure class="icon-card" data-cat="Gems Coins Loot"><div class="icon-box"><img src="samples/icons/chest_open_treasure.png" alt="Chest Open Treasure pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Chest Open Treasure</figcaption></figure>
+        <figure class="icon-card" data-cat="Rings Amulets Relics"><div class="icon-box"><img src="samples/icons/ring_gold_ruby.png" alt="Ring Gold Ruby pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Ring Gold Ruby</figcaption></figure>
+        <figure class="icon-card" data-cat="Rings Amulets Relics"><div class="icon-box"><img src="samples/icons/amulet_sapphire.png" alt="Amulet Sapphire pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Amulet Sapphire</figcaption></figure>
+        <figure class="icon-card" data-cat="Rings Amulets Relics"><div class="icon-box"><img src="samples/icons/rune_fire.png" alt="Rune Fire pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Rune Fire</figcaption></figure>
+        <figure class="icon-card" data-cat="Tools Crafting Ores"><div class="icon-box"><img src="samples/icons/pickaxe_iron.png" alt="Pickaxe Iron pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Pickaxe Iron</figcaption></figure>
+        <figure class="icon-card" data-cat="Tools Crafting Ores"><div class="icon-box"><img src="samples/icons/key_gold.png" alt="Key Gold pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Key Gold</figcaption></figure>
+        <figure class="icon-card" data-cat="Tools Crafting Ores"><div class="icon-box"><img src="samples/icons/torch.png" alt="Torch pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Torch</figcaption></figure>
+        <figure class="icon-card" data-cat="Scrolls Books Magic"><div class="icon-box"><img src="samples/icons/scroll_arcane.png" alt="Scroll Arcane pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Scroll Arcane</figcaption></figure>
+        <figure class="icon-card" data-cat="Scrolls Books Magic"><div class="icon-box"><img src="samples/icons/tome_purple.png" alt="Tome Purple pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Tome Purple</figcaption></figure>
+        <figure class="icon-card" data-cat="Scrolls Books Magic"><div class="icon-box"><img src="samples/icons/scroll_open_map.png" alt="Scroll Open Map pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Scroll Open Map</figcaption></figure>
+        <figure class="icon-card" data-cat="UI Status Badges"><div class="icon-box"><img src="samples/icons/heart_full.png" alt="Heart Full pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Heart Full</figcaption></figure>
+        <figure class="icon-card" data-cat="UI Status Badges"><div class="icon-box"><img src="samples/icons/star_gold.png" alt="Star Gold pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Star Gold</figcaption></figure>
+        <figure class="icon-card" data-cat="UI Status Badges"><div class="icon-box"><img src="samples/icons/backpack.png" alt="Backpack pixel art icon" loading="lazy" width="32" height="32"></div><figcaption>Backpack</figcaption></figure>
+      </div>
+      <div class="cta-strip">
+        <div><strong>PixelForge RPG Icons</strong><span>394 pixel art RPG icons in 16x16, 32x32 and 64x64 + spritesheets</span></div>
+        <a class="btn btn-buy" href="https://samueluzandev.itch.io/pixelforge-rpg-icons" target="_blank" rel="noopener">Get all 394 icons for $6</a>
+      </div>
+    </section>
+
+    <section id="ui" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Obsidian HUD</p>
+          <h2>Sci-Fi UI Preview</h2>
+          <p class="muted">15 free samples: buttons with states, HUD bars, panels and vector icons. Hover the buttons to see their states.</p>
+        </div>
+      </div>
+      <div class="ui-showcase">
+        <div class="hud-demo">
+          <div class="hud-modal">
+            <img class="layer" src="samples/ui/panels/panel_modal_dialog.png" alt="Obsidian HUD modal dialog panel">
+            <div class="hud-modal-content">
+              <p class="hud-title">MISSION COMPLETE</p>
+              <p class="hud-text">Reactor core stabilized. +450 XP</p>
+              <div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_primary_normal.png" alt=""><span>CONTINUE</span></div>
+            </div>
+          </div>
+          <div class="hud-side">
+            <div class="hud-quest">
+              <img class="layer" src="samples/ui/panels/panel_quest_tracker.png" alt="Obsidian HUD quest tracker panel">
+              <div class="hud-quest-content"><p class="hud-quest-title">QUESTS</p><p>Find the lost key</p><p>Defeat the boss</p><p>Return to town</p></div>
+            </div>
+            <div class="hud-slots">
+              <div class="hud-slot"><img class="layer" src="samples/ui/panels/panel_inventory_slot.png" alt="Inventory slot"><img class="slot-icon" src="samples/icons/potion_round_health.png" alt="Health potion icon"></div>
+              <div class="hud-slot"><img class="layer" src="samples/ui/panels/panel_inventory_slot.png" alt="Inventory slot"><img class="slot-icon" src="samples/icons/key_gold.png" alt="Gold key icon"></div>
+              <div class="hud-slot"><img class="layer" src="samples/ui/panels/panel_inventory_slot.png" alt="Inventory slot"><img class="slot-icon" src="samples/icons/gem_cut_ruby.png" alt="Ruby gem icon"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ui-grid">
+          <div class="ui-col">
+            <h3>Buttons</h3>
+            <div class="ui-btn-row"><div class="hud-btn state-btn" data-normal="samples/ui/buttons/btn_chamfer_primary_normal.png" data-hover="samples/ui/buttons/btn_chamfer_primary_hover.png" data-pressed="samples/ui/buttons/btn_chamfer_primary_pressed.png"><img src="samples/ui/buttons/btn_chamfer_primary_normal.png" alt="Primary chamfered button, normal state"><span>START</span></div><small>normal</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_primary_hover.png" alt="Primary chamfered button, hover state"><span>START</span></div><small>hover</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_primary_pressed.png" alt="Primary chamfered button, pressed state"><span>START</span></div><small>pressed</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_danger_normal.png" alt="Danger chamfered button"><span>QUIT</span></div><small>danger</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_pill_primary_normal.png" alt="Primary pill button"><span>OPTIONS</span></div><small>pill</small></div>
+          </div>
+          <div class="ui-col">
+            <h3>HUD Bars</h3>
+            <div class="hud-bar"><img class="bar-frame" src="samples/ui/bars_controls/bar_frame_large.png" alt="Large HUD bar frame"><img class="bar-fill" style="width:74%" src="samples/ui/bars_controls/bar_fill_health.png" alt="Health bar fill"></div>
+            <div class="hud-bar"><img class="bar-frame" src="samples/ui/bars_controls/bar_frame_large.png" alt="Large HUD bar frame"><img class="bar-fill" style="width:52%" src="samples/ui/bars_controls/bar_fill_shield.png" alt="Shield bar fill"></div>
+            <h3>Icons</h3>
+            <div class="ui-icons">
+              <img src="samples/ui/icons/icon_heart.png" alt="Heart icon">
+              <img src="samples/ui/icons/icon_shield.png" alt="Shield icon">
+              <img src="samples/ui/icons/icon_gear.png" alt="Gear icon">
+              <img src="samples/ui/icons/icon_sword.png" alt="Sword icon">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-strip">
+        <div><strong>Obsidian HUD Sci-Fi UI Kit</strong><span>177 dark sci-fi UI assets in SVG, PNG 1x/2x and engine spritesheets</span></div>
+        <a class="btn btn-buy" href="https://samueluzandev.itch.io/obsidian-hud-scifi-ui-kit" target="_blank" rel="noopener">Get all 177 UI assets for $9</a>
+      </div>
+    </section>
+
+    <section id="store" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Full collections</p>
+          <h2>Get the complete packs</h2>
+          <p class="muted">Commercial-friendly licenses, no attribution required. Instant download on itch.io.</p>
+        </div>
+      </div>
+      <div class="store-grid">
+        <a class="store-card" href="https://samueluzandev.itch.io/obsidian-hud-scifi-ui-kit" target="_blank" rel="noopener">
+          <div class="store-thumb ui-thumb"><img src="samples/ui/buttons/btn_chamfer_primary_normal.png" alt=""><img src="samples/ui/icons/icon_shield.png" alt=""><img src="samples/ui/icons/icon_gear.png" alt=""></div>
+          <h3>Obsidian HUD</h3><p>Clean dark sci-fi UI kit, 177 SVG and PNG assets</p><span class="price">$9</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">
+          <div class="store-thumb sfx-thumb"><span class="sfx-bars big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>ByteForge Game SFX</h3><p>315 royalty-free sound effects, WAV and OGG</p><span class="price">$7</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/pixelforge-rpg-icons" target="_blank" rel="noopener">
+          <div class="store-thumb icon-thumb"><img src="samples/icons/sword_steel.png" alt=""><img src="samples/icons/potion_round_health.png" alt=""><img src="samples/icons/gem_cut_ruby.png" alt=""><img src="samples/icons/chest_open_treasure.png" alt=""></div>
+          <h3>PixelForge RPG Icons</h3><p>394 pixel art RPG icons, 16x16, 32x32, 64x64</p><span class="price">$6</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/solo-founder-python-automation-kit" target="_blank" rel="noopener">
+          <div class="store-thumb code-thumb"><code>$ python automate.py<br>&gt; 12 scripts ready<br>&gt; 49/49 tests passed</code></div>
+          <h3>Solo Founder Python Automation Kit</h3><p>12 tested Python scripts + PDF guide</p><span class="price">$19</span>
+        </a>
+      </div>
+      <div class="free-banner">
+        <div><strong>Not ready to buy?</strong><span>Grab the free Indie Game Dev Starter Pack: 30 icons, 20 sounds and 15 UI assets.</span></div>
+        <a class="btn btn-primary" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" data-freelink>Download free on itch.io</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Assets by <a href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" target="_blank" rel="noopener">samueluzandev</a>. Commercial use OK, no attribution required.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
