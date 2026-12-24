@@ -27,8 +27,8 @@ Royalty-free game assets for indie game developers: **16x16 pixel art tilesets a
 ## Contents
 
 - [4 Free Commercial-Friendly Sample Packs](#4-free-commercial-friendly-sample-packs-0)
-- [5 Value Bundles](#5-value-bundles-save-up-to-67)
-- [All 15 Paid Packs](#all-15-paid-packs)
+- [5 Value Bundles](#5-value-bundles-save-up-to-70)
+- [All 16 Paid Packs](#all-16-paid-packs)
 - [Engine Compatibility](#engine-compatibility)
 - [License](#license)
 
@@ -43,17 +43,17 @@ Free or pay what you want on itch.io. Use them to check the art style, scale and
 | <img src="samples/covers/cozyfarm-free-sample.png" width="120" alt="CozyFarm 16x16 Free Farming Sample"> | CozyFarm 16x16 Free Farming Sample | 50 free cozy farming sprites | [Download free](https://samueluzandev.itch.io/cozyfarm-16x16-free-sample) |
 | <img src="samples/covers/cyberneon-free-sample.png" width="120" alt="CyberNeon 16x16 Free Sci-Fi Sample"> | CyberNeon 16x16 Free Sci-Fi Sample | 90 free sci-fi and cyberpunk sprites | [Download free](https://samueluzandev.itch.io/cyberneon-16x16-free-sample) |
 
-## 5 Value Bundles (Save up to 67%)
+## 5 Value Bundles (Save up to 70%)
 
 | Bundle | Packs | Value | Bundle price | Savings | Link |
 | --- | --- | --- | --- | --- | --- |
-| **Complete Indie Dev All-Access Vault** (flagship) | 14 game asset packs | $109.00 | **$34.99** | Save 67% | [Get the All-Access Vault](https://itch.io/s/247587/complete-indie-dev-all-access-vault-14-game-asset-packs) |
+| **Complete Indie Dev All-Access Vault** (flagship) | 15 game asset packs | $118.00 | **$34.99** | Save 70% | [Get the All-Access Vault](https://itch.io/s/247587/complete-indie-dev-all-access-vault-15-game-asset-packs) |
 | Ultimate 16x16 RPG Dev Mega-Bundle | 7 packs | $52.00 | $19.99 | Save 61% | [Get the RPG Mega-Bundle](https://itch.io/s/247525/ultimate-16x16-rpg-dev-mega-bundle-tiles-icons-sfx) |
 | Ultimate Sci-Fi & Cyberpunk Dev Bundle | 4 packs | $32.00 | $14.99 | Save 53% | [Get the Sci-Fi Bundle](https://itch.io/s/247558/ultimate-sci-fi-cyberpunk-dev-bundle) |
 | Ultimate Cozy Farming Sim Bundle | 3 packs | $24.00 | $14.99 | Save 37% | [Get the Cozy Farming Bundle](https://itch.io/s/247563/ultimate-cozy-farming-sim-bundle) |
 | Complete Indie Game Dev Starter Bundle | 3 packs | $22.00 | $14.99 | Save 31% | [Get the Starter Bundle](https://itch.io/s/247504/complete-indie-game-dev-starter-bundle-ui-kit-icons-sfx) |
 
-## All 15 Paid Packs
+## All 16 Paid Packs
 
 | Preview | Pack | Description | Price | Link |
 | --- | --- | --- | --- | --- |
@@ -71,6 +71,7 @@ Free or pay what you want on itch.io. Use them to check the art style, scale and
 | <img src="samples/covers/obsidian-hud.png" width="100" alt="Obsidian HUD"> | Obsidian HUD | Clean dark sci-fi UI kit, 177 SVG and PNG assets | $9 | [itch.io](https://samueluzandev.itch.io/obsidian-hud-scifi-ui-kit) |
 | <img src="samples/covers/byteforge-sfx.png" width="100" alt="ByteForge Game SFX"> | ByteForge Game SFX | 315 royalty-free sound effects, WAV and OGG | $7 | [itch.io](https://samueluzandev.itch.io/byteforge-game-sfx) |
 | <img src="samples/covers/pixelvfx.png" width="100" alt="PixelVFX 16x16 & 32x32 Combat, Magic & Environment Effects"> | PixelVFX 16x16 & 32x32 Combat, Magic & Environment Effects | 40 animated effects, 306 frames: slashes, spells, buffs, sci-fi and cozy FX | $8 | [itch.io](https://samueluzandev.itch.io/pixelvfx-combat-magic-effects) |
+| <img src="samples/covers/retroplatformer.png" width="100" alt="RetroPlatformer 16x16 Action & Metroidvania"> | RetroPlatformer 16x16 Action & Metroidvania | 2 side-scrolling biomes, parallax backgrounds, animated hero, 5 enemies, props and HUD | $9 | [itch.io](https://samueluzandev.itch.io/retroplatformer-16x16-action-metroidvania) |
 | <img src="samples/covers/solo-founder.png" width="100" alt="Solo Founder Python Automation Kit"> | Solo Founder Python Automation Kit | 12 tested Python scripts + PDF guide | $19 | [itch.io](https://samueluzandev.itch.io/solo-founder-python-automation-kit) |
 
 ## Engine Compatibility
