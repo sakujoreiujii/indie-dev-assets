@@ -155,3 +155,63 @@ h2{margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacin
 .rpg-demo-links a:hover{border-color:var(--amber);color:var(--amber)}
 .btn-play{background:var(--amber);color:#2a1a02;font-size:17px;padding:16px 26px;box-shadow:0 10px 30px rgba(245,158,11,.28)}
 .free-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Music preview mini-player */
+.music-preview{max-width:1180px;margin:28px auto 0;padding:0 24px;scroll-margin-top:10px}
+.music-preview-inner{border:1px solid var(--line);border-radius:18px;padding:24px 28px;background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(21,28,44,.9) 55%)}
+.music-head{margin-bottom:18px}
+.music-head h2{font-size:clamp(24px,3vw,34px)}
+.music-links{display:flex;gap:10px;flex-wrap:wrap}
+.music-links .btn{padding:10px 16px;font-size:14px}
+.music-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.music-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .12s}
+.music-card:hover{border-color:var(--cyan)}
+.music-card.playing{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.music-cover{width:100%;height:auto;aspect-ratio:315/250;object-fit:cover}
+.music-info{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.music-btn{flex:0 0 auto;display:inline-flex;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.music-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.music-card.playing .play-ico::after{left:13px;top:12px;width:12px;height:14px;border:0;background:linear-gradient(90deg,#05222a 0 4px,transparent 4px 8px,#05222a 8px 12px)}
+.music-meta{display:flex;flex-direction:column;min-width:0;flex:1}
+.music-name{font-weight:700}
+.music-pack{color:var(--muted);font-size:13px}
+.music-card.playing .sfx-bars i{background:var(--cyan);animation:eq .6s ease-in-out infinite alternate}
+.music-card.playing .sfx-bars i:nth-child(2){animation-delay:.15s} .music-card.playing .sfx-bars i:nth-child(3){animation-delay:.3s}
+.music-progress{height:4px;background:#0d1320}
+.music-progress i{display:block;height:100%;width:0;background:var(--cyan)}
+
+/* Featured bundles */
+.bundle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bundle-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:transform .12s,border-color .12s}
+.bundle-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+.bundle-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:#0d1320;align-content:center;padding:3px}
+.bundle-covers img{width:100%;height:auto;aspect-ratio:315/250;object-fit:cover;border-radius:6px}
+.bundle-covers.n3 img:first-child{grid-column:1 / span 2;width:calc(50% - 2px);justify-self:center}
+.bundle-body{padding:20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.bundle-meta{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+.bundle-body h3{margin:0;font-size:20px;line-height:1.2}
+.bundle-price{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bundle-price s{color:var(--muted)}
+.bundle-price strong{font-size:26px;font-weight:900;color:var(--amber)}
+.save{background:rgba(16,185,129,.16);color:var(--green);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}
+
+/* Store covers */
+.store-thumb.cover-thumb{height:auto;aspect-ratio:315/250;padding:0}
+.store-thumb.cover-thumb img{width:100%;height:100%;object-fit:cover}
+.free-head{margin-top:48px}
+.price-free{background:rgba(16,185,129,.16);color:var(--green)}
+.free-card:hover{border-color:var(--green)}
+
+@media (max-width:1000px){
+  .music-grid{grid-template-columns:1fr}
+  .bundle-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .bundle-card{grid-template-columns:1fr}
+  .music-preview-inner{padding:20px 16px}
+}
+
+/* Mobile fix: let the RPG demo play button wrap instead of overflowing */
+@media (max-width:600px){
+  .btn-play{white-space:normal;text-align:center;max-width:100%}
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Indie Dev Assets by samueluzandev: Soundboard, Pixel Icons & Sci-Fi UI</title>
-  <meta name="description" content="Interactive demo of free and paid indie game assets by samueluzandev: play 20 sound effects, browse 30 pixel art RPG icons and preview the Obsidian HUD sci-fi UI kit.">
+  <title>Indie Dev Assets by samueluzandev: 16x16 RPG, Cozy Farm, Sci-Fi Packs, Music &amp; SFX</title>
+  <meta name="description" content="Interactive showcase of indie game assets by samueluzandev: 13 paid packs, 4 bundles and 4 free sample packs, with a playable 16x16 RPG demo, soundboard, music previews, pixel art icons and sci-fi UI.">
   <link rel="icon" href="samples/icons/gem_cut_ruby.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,9 +14,11 @@
       <a class="brand" href="#top"><span class="brand-dot"></span>samueluzandev <span class="brand-sub">/ indie dev assets</span></a>
       <div class="nav-links">
         <a href="rpg-demo/">RPG Demo</a>
+        <a href="#music">Music</a>
         <a href="#soundboard">Soundboard</a>
         <a href="#icons">Pixel Icons</a>
         <a href="#ui">Sci-Fi UI</a>
+        <a href="#bundles">Bundles</a>
         <a href="#store">Store</a>
       </div>
     </nav>
@@ -32,7 +34,7 @@
         <li><strong>394</strong><span>pixel RPG icons</span></li>
         <li><strong>315</strong><span>sound effects</span></li>
         <li><strong>177</strong><span>sci-fi UI assets</span></li>
-        <li><strong>4</strong><span>paid packs live</span></li>
+        <li><strong>13</strong><span>paid packs + 4 bundles</span></li>
       </ul>
     </div>
   </header>
@@ -52,6 +54,52 @@
         </div>
       </div>
       <a class="btn btn-play" href="rpg-demo/">&#9654; Play the Live 16x16 RPG Asset Demo</a>
+    </div>
+  </section>
+
+  <section id="music" class="music-preview" aria-label="Music preview">
+    <div class="music-preview-inner">
+      <div class="section-head music-head">
+        <div>
+          <p class="eyebrow">CyberSynth &amp; ChiptuneForge music</p>
+          <h2>Music Preview</h2>
+          <p class="muted">Listen to 25 second previews from our two 16-bit music packs. Tracks load only when you press play.</p>
+        </div>
+        <div class="music-links">
+          <a class="btn btn-ghost" href="https://samueluzandev.itch.io/cybersynth-16bit-scifi-music" target="_blank" rel="noopener">CyberSynth Sci-Fi Music ($7)</a>
+          <a class="btn btn-ghost" href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">ChiptuneForge 16-Bit ($7)</a>
+        </div>
+      </div>
+      <div class="music-grid" id="music-grid">
+        <div class="music-card" data-src="samples/music/01_neon_rain_title.ogg">
+          <img class="music-cover" src="samples/covers/cybersynth.png" alt="CyberSynth 16-Bit Sci-Fi Music Pack cover" width="315" height="250" loading="lazy">
+          <div class="music-info">
+            <button class="music-btn" type="button" aria-label="Play Neon Rain Title preview"><span class="play-ico" aria-hidden="true"></span></button>
+            <div class="music-meta"><span class="music-name">Neon Rain Title</span><span class="music-pack">CyberSynth 16-Bit Sci-Fi Music Pack</span></div>
+            <span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="music-progress" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="music-card" data-src="samples/music/05_cyber_combat_protocol.ogg">
+          <img class="music-cover" src="samples/covers/cybersynth.png" alt="CyberSynth 16-Bit Sci-Fi Music Pack cover" width="315" height="250" loading="lazy">
+          <div class="music-info">
+            <button class="music-btn" type="button" aria-label="Play Cyber Combat Protocol preview"><span class="play-ico" aria-hidden="true"></span></button>
+            <div class="music-meta"><span class="music-name">Cyber Combat Protocol</span><span class="music-pack">CyberSynth 16-Bit Sci-Fi Music Pack</span></div>
+            <span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="music-progress" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="music-card" data-src="samples/music/02_hearthstone_town.ogg">
+          <img class="music-cover" src="samples/covers/chiptuneforge.png" alt="ChiptuneForge 16-Bit cover" width="315" height="250" loading="lazy">
+          <div class="music-info">
+            <button class="music-btn" type="button" aria-label="Play Hearthstone Town preview"><span class="play-ico" aria-hidden="true"></span></button>
+            <div class="music-meta"><span class="music-name">Hearthstone Town</span><span class="music-pack">ChiptuneForge 16-Bit RPG Music</span></div>
+            <span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="music-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <p class="now-playing" id="music-now" aria-live="polite">Tip: press play on a track to hear the preview.</p>
     </div>
   </section>
 
@@ -203,51 +251,140 @@
       </div>
     </section>
 
+    <section id="bundles" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Best value</p>
+          <h2>Featured Bundles</h2>
+          <p class="muted">Matching packs grouped by theme, at a lower price than buying them separately.</p>
+        </div>
+      </div>
+      <div class="bundle-grid">
+        <a class="bundle-card" href="https://itch.io/s/247525/ultimate-16x16-rpg-dev-mega-bundle-tiles-icons-sfx" target="_blank" rel="noopener">
+          <div class="bundle-covers n4"><img src="samples/covers/dungeonforge.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/overworldforge.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/pixelforge-characters.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/pixelforge-rpg-ui.png" alt="" width="315" height="250" loading="lazy"></div>
+          <div class="bundle-body">
+            <span class="bundle-meta">7 packs</span>
+            <h3>Ultimate 16x16 RPG Dev Mega-Bundle</h3>
+            <div class="bundle-price"><s>$52</s> <strong>$19.99</strong> <span class="save">Save 61%</span></div>
+          </div>
+        </a>
+        <a class="bundle-card" href="https://itch.io/s/247558/ultimate-sci-fi-cyberpunk-dev-bundle" target="_blank" rel="noopener">
+          <div class="bundle-covers n4"><img src="samples/covers/cyberneon.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/obsidian-hud.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/byteforge-sfx.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/cybersynth.png" alt="" width="315" height="250" loading="lazy"></div>
+          <div class="bundle-body">
+            <span class="bundle-meta">4 packs</span>
+            <h3>Ultimate Sci-Fi &amp; Cyberpunk Dev Bundle</h3>
+            <div class="bundle-price"><s>$32</s> <strong>$14.99</strong> <span class="save">Save 53%</span></div>
+          </div>
+        </a>
+        <a class="bundle-card" href="https://itch.io/s/247563/ultimate-cozy-farming-sim-bundle" target="_blank" rel="noopener">
+          <div class="bundle-covers n2"><img src="samples/covers/cozyfarm-tileset.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/cozyfarm-characters-ui.png" alt="" width="315" height="250" loading="lazy"></div>
+          <div class="bundle-body">
+            <span class="bundle-meta">2 packs</span>
+            <h3>Ultimate Cozy Farming Sim Bundle</h3>
+            <div class="bundle-price"><s>$17</s> <strong>$11.99</strong> <span class="save">Save 29%</span></div>
+          </div>
+        </a>
+        <a class="bundle-card" href="https://itch.io/s/247504/complete-indie-game-dev-starter-bundle-ui-kit-icons-sfx" target="_blank" rel="noopener">
+          <div class="bundle-covers n3"><img src="samples/covers/obsidian-hud.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/pixelforge-rpg-icons.png" alt="" width="315" height="250" loading="lazy"><img src="samples/covers/byteforge-sfx.png" alt="" width="315" height="250" loading="lazy"></div>
+          <div class="bundle-body">
+            <span class="bundle-meta">3 packs</span>
+            <h3>Complete Indie Game Dev Starter Bundle</h3>
+            <div class="bundle-price"><s>$22</s> <strong>$14.99</strong> <span class="save">Save 31%</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <section id="store" class="section">
       <div class="section-head">
         <div>
           <p class="eyebrow">Full collections</p>
-          <h2>Get the complete packs</h2>
+          <h2>All 13 paid packs</h2>
           <p class="muted">Commercial-friendly licenses, no attribution required. Instant download on itch.io.</p>
         </div>
       </div>
       <div class="store-grid">
         <a class="store-card" href="https://samueluzandev.itch.io/dungeonforge-16x16-rpg-tileset" target="_blank" rel="noopener">
-          <div class="store-thumb icon-thumb"><img src="rpg-demo/assets/icons/key_gold.png" alt=""><img src="rpg-demo/assets/icons/chest_open_treasure.png" alt=""></div>
+          <div class="store-thumb cover-thumb"><img src="samples/covers/dungeonforge.png" alt="DungeonForge 16x16 cover" width="315" height="250" loading="lazy"></div>
           <h3>DungeonForge 16x16</h3><p>Stone crypt dungeon tileset, 269 tiles, 16x16 and 32x32</p><span class="price">$8</span>
         </a>
         <a class="store-card" href="https://samueluzandev.itch.io/overworldforge-16x16-rpg-tileset" target="_blank" rel="noopener">
-          <div class="store-thumb icon-thumb"><img src="rpg-demo/assets/icons/gem_cut_ruby.png" alt=""><img src="samples/icons/apple_red.png" alt=""></div>
+          <div class="store-thumb cover-thumb"><img src="samples/covers/overworldforge.png" alt="OverworldForge 16x16 cover" width="315" height="250" loading="lazy"></div>
           <h3>OverworldForge 16x16</h3><p>Village, forest, paths and cave entrance tileset</p><span class="price">$8</span>
         </a>
         <a class="store-card" href="https://samueluzandev.itch.io/pixelforge-characters-16x16" target="_blank" rel="noopener">
-          <div class="store-thumb icon-thumb"><img src="rpg-demo/assets/icons/sword_steel.png" alt=""><img src="rpg-demo/assets/icons/heart_full.png" alt=""></div>
+          <div class="store-thumb cover-thumb"><img src="samples/covers/pixelforge-characters.png" alt="PixelForge Characters 16x16 cover" width="315" height="250" loading="lazy"></div>
           <h3>PixelForge Characters 16x16</h3><p>23 animated heroes, monsters, NPCs and bosses</p><span class="price">$9</span>
         </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/pixelforge-rpg-ui-inventory-kit" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/pixelforge-rpg-ui.png" alt="PixelForge RPG UI &amp; Inventory Kit cover" width="315" height="250" loading="lazy"></div>
+          <h3>PixelForge RPG UI &amp; Inventory Kit</h3><p>347 UI sprites: 9-slice themes, inventory, bars and input prompts</p><span class="price">$7</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/pixelforge-rpg-icons" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/pixelforge-rpg-icons.png" alt="PixelForge RPG Icons cover" width="315" height="250" loading="lazy"></div>
+          <h3>PixelForge RPG Icons</h3><p>394 pixel art RPG icons, 16x16, 32x32, 64x64</p><span class="price">$6</span>
+        </a>
         <a class="store-card" href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">
-          <div class="store-thumb sfx-thumb"><span class="sfx-bars big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="store-thumb cover-thumb"><img src="samples/covers/chiptuneforge.png" alt="ChiptuneForge 16-Bit cover" width="315" height="250" loading="lazy"></div>
           <h3>ChiptuneForge 16-Bit</h3><p>14 loopable retro RPG music tracks, WAV and OGG</p><span class="price">$7</span>
         </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/cozyfarm-16x16-farming-tileset" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/cozyfarm-tileset.png" alt="CozyFarm 16x16 Farming &amp; Village Tileset cover" width="315" height="250" loading="lazy"></div>
+          <h3>CozyFarm 16x16 Farming &amp; Village Tileset</h3><p>Crops, tilled soil, farm buildings, pond and animated animals</p><span class="price">$9</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/cozyfarm-16x16-characters-ui" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/cozyfarm-characters-ui.png" alt="CozyFarm 16x16 Characters, Tools &amp; Cozy UI cover" width="315" height="250" loading="lazy"></div>
+          <h3>CozyFarm 16x16 Characters, Tools &amp; Cozy UI</h3><p>Farmer, villagers, tools and cozy farming UI</p><span class="price">$8</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/cyberneon-16x16-scifi-cyberpunk-pack" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/cyberneon.png" alt="CyberNeon 16x16 Sci-Fi &amp; Cyberpunk Pack cover" width="315" height="250" loading="lazy"></div>
+          <h3>CyberNeon 16x16 Sci-Fi &amp; Cyberpunk Pack</h3><p>671 sci-fi sprites: station, neon streets, characters, VFX and props</p><span class="price">$9</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/cybersynth-16bit-scifi-music" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/cybersynth.png" alt="CyberSynth 16-Bit Sci-Fi Music Pack cover" width="315" height="250" loading="lazy"></div>
+          <h3>CyberSynth 16-Bit Sci-Fi Music Pack</h3><p>12 synthwave and cyberpunk tracks, WAV and OGG</p><span class="price">$7</span>
+        </a>
         <a class="store-card" href="https://samueluzandev.itch.io/obsidian-hud-scifi-ui-kit" target="_blank" rel="noopener">
-          <div class="store-thumb ui-thumb"><img src="samples/ui/buttons/btn_chamfer_primary_normal.png" alt=""><img src="samples/ui/icons/icon_shield.png" alt=""><img src="samples/ui/icons/icon_gear.png" alt=""></div>
+          <div class="store-thumb cover-thumb"><img src="samples/covers/obsidian-hud.png" alt="Obsidian HUD cover" width="315" height="250" loading="lazy"></div>
           <h3>Obsidian HUD</h3><p>Clean dark sci-fi UI kit, 177 SVG and PNG assets</p><span class="price">$9</span>
         </a>
         <a class="store-card" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">
-          <div class="store-thumb sfx-thumb"><span class="sfx-bars big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="store-thumb cover-thumb"><img src="samples/covers/byteforge-sfx.png" alt="ByteForge Game SFX cover" width="315" height="250" loading="lazy"></div>
           <h3>ByteForge Game SFX</h3><p>315 royalty-free sound effects, WAV and OGG</p><span class="price">$7</span>
         </a>
-        <a class="store-card" href="https://samueluzandev.itch.io/pixelforge-rpg-icons" target="_blank" rel="noopener">
-          <div class="store-thumb icon-thumb"><img src="samples/icons/sword_steel.png" alt=""><img src="samples/icons/potion_round_health.png" alt=""><img src="samples/icons/gem_cut_ruby.png" alt=""><img src="samples/icons/chest_open_treasure.png" alt=""></div>
-          <h3>PixelForge RPG Icons</h3><p>394 pixel art RPG icons, 16x16, 32x32, 64x64</p><span class="price">$6</span>
-        </a>
         <a class="store-card" href="https://samueluzandev.itch.io/solo-founder-python-automation-kit" target="_blank" rel="noopener">
-          <div class="store-thumb code-thumb"><code>$ python automate.py<br>&gt; 12 scripts ready<br>&gt; 49/49 tests passed</code></div>
+          <div class="store-thumb cover-thumb"><img src="samples/covers/solo-founder.png" alt="Solo Founder Python Automation Kit cover" width="315" height="250" loading="lazy"></div>
           <h3>Solo Founder Python Automation Kit</h3><p>12 tested Python scripts + PDF guide</p><span class="price">$19</span>
         </a>
       </div>
+      <div class="section-head free-head" id="free">
+        <div>
+          <p class="eyebrow">Free downloads</p>
+          <h2>4 free sample packs</h2>
+          <p class="muted">Try before you buy: free samples from each collection, free or pay what you want on itch.io.</p>
+        </div>
+      </div>
+      <div class="store-grid free-grid">
+        <a class="store-card free-card" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/free-starter.png" alt="Indie Game Dev Free Starter Pack cover" width="315" height="250" loading="lazy"></div>
+          <h3>Indie Game Dev Free Starter Pack</h3><p>30 RPG icons, 20 SFX and 15 sci-fi UI assets</p><span class="price price-free">Free</span>
+        </a>
+        <a class="store-card free-card" href="https://samueluzandev.itch.io/pixelforge-16x16-rpg-free-sample" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/rpg-free-sample.png" alt="PixelForge 16x16 RPG Free Sample cover" width="315" height="250" loading="lazy"></div>
+          <h3>PixelForge 16x16 RPG Free Sample</h3><p>Free tiles, characters, icons and SFX from the RPG packs</p><span class="price price-free">Free</span>
+        </a>
+        <a class="store-card free-card" href="https://samueluzandev.itch.io/cozyfarm-16x16-free-sample" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/cozyfarm-free-sample.png" alt="CozyFarm 16x16 Free Farming Sample cover" width="315" height="250" loading="lazy"></div>
+          <h3>CozyFarm 16x16 Free Farming Sample</h3><p>50 free cozy farming sprites</p><span class="price price-free">Free</span>
+        </a>
+        <a class="store-card free-card" href="https://samueluzandev.itch.io/cyberneon-16x16-free-sample" target="_blank" rel="noopener">
+          <div class="store-thumb cover-thumb"><img src="samples/covers/cyberneon-free-sample.png" alt="CyberNeon 16x16 Free Sci-Fi Sample cover" width="315" height="250" loading="lazy"></div>
+          <h3>CyberNeon 16x16 Free Sci-Fi Sample</h3><p>90 free sci-fi and cyberpunk sprites</p><span class="price price-free">Free</span>
+        </a>
+      </div>
       <div class="free-banner">
-        <div><strong>Not ready to buy?</strong><span>Grab the free Indie Game Dev Starter Pack or the Free 16x16 RPG Sample Pack.</span></div>
-        <div class="free-actions"><a class="btn btn-primary" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" data-freelink>Download free on itch.io</a><a class="btn btn-ghost" href="https://samueluzandev.itch.io/pixelforge-16x16-rpg-free-sample" target="_blank" rel="noopener">Free 16x16 RPG Sample Pack</a></div>
+        <div><strong>Not ready to buy?</strong><span>Grab one of the 4 free sample packs, or play the live 16x16 RPG demo.</span></div>
+        <div class="free-actions"><a class="btn btn-primary" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" data-freelink>Download free on itch.io</a><a class="btn btn-ghost" href="rpg-demo/">Play the RPG demo</a></div>
       </div>
     </section>
   </main>

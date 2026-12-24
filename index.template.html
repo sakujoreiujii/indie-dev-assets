@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indie Dev Assets by samueluzandev: Soundboard, Pixel Icons & Sci-Fi UI</title>
+  <meta name="description" content="Interactive demo of free and paid indie game assets by samueluzandev: play 20 sound effects, browse 30 pixel art RPG icons and preview the Obsidian HUD sci-fi UI kit.">
+  <link rel="icon" href="samples/icons/gem_cut_ruby.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="brand-dot"></span>samueluzandev <span class="brand-sub">/ indie dev assets</span></a>
+      <div class="nav-links">
+        <a href="rpg-demo/">RPG Demo</a>
+        <a href="#soundboard">Soundboard</a>
+        <a href="#icons">Pixel Icons</a>
+        <a href="#ui">Sci-Fi UI</a>
+        <a href="#store">Store</a>
+      </div>
+    </nav>
+    <div class="hero-inner" id="top">
+      <p class="eyebrow">Free samples + full commercial packs</p>
+      <h1>Game assets you can <span class="accent">hear</span>, <span class="accent-amber">see</span> and ship today</h1>
+      <p class="lead">Click the soundboard to play real sound effects, zoom the pixel art icons, and preview the dark sci-fi UI kit. Everything below is a free sample from the full packs on itch.io.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" data-freelink>Download the Free Starter Pack</a>
+        <a class="btn btn-ghost" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" target="_blank" rel="noopener">Visit the itch.io store</a>
+      </div>
+      <ul class="stats">
+        <li><strong>394</strong><span>pixel RPG icons</span></li>
+        <li><strong>315</strong><span>sound effects</span></li>
+        <li><strong>177</strong><span>sci-fi UI assets</span></li>
+        <li><strong>4</strong><span>paid packs live</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="rpg-demo-banner" aria-label="Playable RPG demo">
+    <div class="rpg-demo-inner">
+      <div class="rpg-demo-text">
+        <p class="eyebrow">New: playable browser demo</p>
+        <h2>Play the Live 16x16 RPG Asset Demo</h2>
+        <p class="muted">Walk through Hearthstone Village, enter the Stone Crypt, open the treasure chest and fight slimes and skeletons, all built from our matching RPG packs, with a ChiptuneForge music player.</p>
+        <div class="rpg-demo-links">
+          <a href="https://samueluzandev.itch.io/pixelforge-16x16-rpg-free-sample" target="_blank" rel="noopener">Free 16x16 RPG Sample Pack</a>
+          <a href="https://samueluzandev.itch.io/dungeonforge-16x16-rpg-tileset" target="_blank" rel="noopener">DungeonForge 16x16 ($8)</a>
+          <a href="https://samueluzandev.itch.io/overworldforge-16x16-rpg-tileset" target="_blank" rel="noopener">OverworldForge 16x16 ($8)</a>
+          <a href="https://samueluzandev.itch.io/pixelforge-characters-16x16" target="_blank" rel="noopener">PixelForge Characters 16x16 ($9)</a>
+          <a href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">ChiptuneForge 16-Bit ($7)</a>
+        </div>
+      </div>
+      <a class="btn btn-play" href="rpg-demo/">&#9654; Play the Live 16x16 RPG Asset Demo</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="soundboard" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ByteForge Game SFX</p>
+          <h2>Interactive Soundboard</h2>
+          <p class="muted">20 free samples, 2 from each of the 10 categories. Click a pad to play it instantly.</p>
+        </div>
+        <label class="volume">Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+      </div>
+      <div class="sfx-grid" id="sfx-grid">
+{{SFX_BUTTONS}}
+      </div>
+      <p class="now-playing" id="now-playing" aria-live="polite">Tip: click any pad to hear the sound.</p>
+      <div class="cta-strip">
+        <div><strong>ByteForge Game SFX</strong><span>315 royalty-free sound effects in WAV + OGG, 10 categories</span></div>
+        <a class="btn btn-buy" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">Get all 315 sounds for $7</a>
+      </div>
+    </section>
+
+    <section id="icons" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PixelForge RPG Icons</p>
+          <h2>Pixel Icon Gallery</h2>
+          <p class="muted">30 free samples, 3 from each of the 10 categories, shown with crisp nearest-neighbor scaling.</p>
+        </div>
+        <div class="zoom-toggle" role="group" aria-label="Zoom level">
+          <button type="button" class="zoom-btn active" data-zoom="2" aria-pressed="true">2x</button>
+          <button type="button" class="zoom-btn" data-zoom="4" aria-pressed="false">4x</button>
+        </div>
+      </div>
+      <div class="icon-grid zoom-2" id="icon-grid">
+{{ICON_CARDS}}
+      </div>
+      <div class="cta-strip">
+        <div><strong>PixelForge RPG Icons</strong><span>394 pixel art RPG icons in 16x16, 32x32 and 64x64 + spritesheets</span></div>
+        <a class="btn btn-buy" href="https://samueluzandev.itch.io/pixelforge-rpg-icons" target="_blank" rel="noopener">Get all 394 icons for $6</a>
+      </div>
+    </section>
+
+    <section id="ui" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Obsidian HUD</p>
+          <h2>Sci-Fi UI Preview</h2>
+          <p class="muted">15 free samples: buttons with states, HUD bars, panels and vector icons. Hover the buttons to see their states.</p>
+        </div>
+      </div>
+      <div class="ui-showcase">
+        <div class="hud-demo">
+          <div class="hud-modal">
+            <img class="layer" src="samples/ui/panels/panel_modal_dialog.png" alt="Obsidian HUD modal dialog panel">
+            <div class="hud-modal-content">
+              <p class="hud-title">MISSION COMPLETE</p>
+              <p class="hud-text">Reactor core stabilized. +450 XP</p>
+              <div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_primary_normal.png" alt=""><span>CONTINUE</span></div>
+            </div>
+          </div>
+          <div class="hud-side">
+            <div class="hud-quest">
+              <img class="layer" src="samples/ui/panels/panel_quest_tracker.png" alt="Obsidian HUD quest tracker panel">
+              <div class="hud-quest-content"><p class="hud-quest-title">QUESTS</p><p>Find the lost key</p><p>Defeat the boss</p><p>Return to town</p></div>
+            </div>
+            <div class="hud-slots">
+              <div class="hud-slot"><img class="layer" src="samples/ui/panels/panel_inventory_slot.png" alt="Inventory slot"><img class="slot-icon" src="samples/icons/potion_round_health.png" alt="Health potion icon"></div>
+              <div class="hud-slot"><img class="layer" src="samples/ui/panels/panel_inventory_slot.png" alt="Inventory slot"><img class="slot-icon" src="samples/icons/key_gold.png" alt="Gold key icon"></div>
+              <div class="hud-slot"><img class="layer" src="samples/ui/panels/panel_inventory_slot.png" alt="Inventory slot"><img class="slot-icon" src="samples/icons/gem_cut_ruby.png" alt="Ruby gem icon"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ui-grid">
+          <div class="ui-col">
+            <h3>Buttons</h3>
+            <div class="ui-btn-row"><div class="hud-btn state-btn" data-normal="samples/ui/buttons/btn_chamfer_primary_normal.png" data-hover="samples/ui/buttons/btn_chamfer_primary_hover.png" data-pressed="samples/ui/buttons/btn_chamfer_primary_pressed.png"><img src="samples/ui/buttons/btn_chamfer_primary_normal.png" alt="Primary chamfered button, normal state"><span>START</span></div><small>normal</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_primary_hover.png" alt="Primary chamfered button, hover state"><span>START</span></div><small>hover</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_primary_pressed.png" alt="Primary chamfered button, pressed state"><span>START</span></div><small>pressed</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_chamfer_danger_normal.png" alt="Danger chamfered button"><span>QUIT</span></div><small>danger</small></div>
+            <div class="ui-btn-row"><div class="hud-btn"><img src="samples/ui/buttons/btn_pill_primary_normal.png" alt="Primary pill button"><span>OPTIONS</span></div><small>pill</small></div>
+          </div>
+          <div class="ui-col">
+            <h3>HUD Bars</h3>
+            <div class="hud-bar"><img class="bar-frame" src="samples/ui/bars_controls/bar_frame_large.png" alt="Large HUD bar frame"><img class="bar-fill" style="width:74%" src="samples/ui/bars_controls/bar_fill_health.png" alt="Health bar fill"></div>
+            <div class="hud-bar"><img class="bar-frame" src="samples/ui/bars_controls/bar_frame_large.png" alt="Large HUD bar frame"><img class="bar-fill" style="width:52%" src="samples/ui/bars_controls/bar_fill_shield.png" alt="Shield bar fill"></div>
+            <h3>Icons</h3>
+            <div class="ui-icons">
+              <img src="samples/ui/icons/icon_heart.png" alt="Heart icon">
+              <img src="samples/ui/icons/icon_shield.png" alt="Shield icon">
+              <img src="samples/ui/icons/icon_gear.png" alt="Gear icon">
+              <img src="samples/ui/icons/icon_sword.png" alt="Sword icon">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-strip">
+        <div><strong>Obsidian HUD Sci-Fi UI Kit</strong><span>177 dark sci-fi UI assets in SVG, PNG 1x/2x and engine spritesheets</span></div>
+        <a class="btn btn-buy" href="https://samueluzandev.itch.io/obsidian-hud-scifi-ui-kit" target="_blank" rel="noopener">Get all 177 UI assets for $9</a>
+      </div>
+    </section>
+
+    <section id="store" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Full collections</p>
+          <h2>Get the complete packs</h2>
+          <p class="muted">Commercial-friendly licenses, no attribution required. Instant download on itch.io.</p>
+        </div>
+      </div>
+      <div class="store-grid">
+        <a class="store-card" href="https://samueluzandev.itch.io/dungeonforge-16x16-rpg-tileset" target="_blank" rel="noopener">
+          <div class="store-thumb icon-thumb"><img src="rpg-demo/assets/icons/key_gold.png" alt=""><img src="rpg-demo/assets/icons/chest_open_treasure.png" alt=""></div>
+          <h3>DungeonForge 16x16</h3><p>Stone crypt dungeon tileset, 269 tiles, 16x16 and 32x32</p><span class="price">$8</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/overworldforge-16x16-rpg-tileset" target="_blank" rel="noopener">
+          <div class="store-thumb icon-thumb"><img src="rpg-demo/assets/icons/gem_cut_ruby.png" alt=""><img src="samples/icons/apple_red.png" alt=""></div>
+          <h3>OverworldForge 16x16</h3><p>Village, forest, paths and cave entrance tileset</p><span class="price">$8</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/pixelforge-characters-16x16" target="_blank" rel="noopener">
+          <div class="store-thumb icon-thumb"><img src="rpg-demo/assets/icons/sword_steel.png" alt=""><img src="rpg-demo/assets/icons/heart_full.png" alt=""></div>
+          <h3>PixelForge Characters 16x16</h3><p>23 animated heroes, monsters, NPCs and bosses</p><span class="price">$9</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/chiptuneforge-16bit-rpg-music" target="_blank" rel="noopener">
+          <div class="store-thumb sfx-thumb"><span class="sfx-bars big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>ChiptuneForge 16-Bit</h3><p>14 loopable retro RPG music tracks, WAV and OGG</p><span class="price">$7</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/obsidian-hud-scifi-ui-kit" target="_blank" rel="noopener">
+          <div class="store-thumb ui-thumb"><img src="samples/ui/buttons/btn_chamfer_primary_normal.png" alt=""><img src="samples/ui/icons/icon_shield.png" alt=""><img src="samples/ui/icons/icon_gear.png" alt=""></div>
+          <h3>Obsidian HUD</h3><p>Clean dark sci-fi UI kit, 177 SVG and PNG assets</p><span class="price">$9</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/byteforge-game-sfx" target="_blank" rel="noopener">
+          <div class="store-thumb sfx-thumb"><span class="sfx-bars big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>ByteForge Game SFX</h3><p>315 royalty-free sound effects, WAV and OGG</p><span class="price">$7</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/pixelforge-rpg-icons" target="_blank" rel="noopener">
+          <div class="store-thumb icon-thumb"><img src="samples/icons/sword_steel.png" alt=""><img src="samples/icons/potion_round_health.png" alt=""><img src="samples/icons/gem_cut_ruby.png" alt=""><img src="samples/icons/chest_open_treasure.png" alt=""></div>
+          <h3>PixelForge RPG Icons</h3><p>394 pixel art RPG icons, 16x16, 32x32, 64x64</p><span class="price">$6</span>
+        </a>
+        <a class="store-card" href="https://samueluzandev.itch.io/solo-founder-python-automation-kit" target="_blank" rel="noopener">
+          <div class="store-thumb code-thumb"><code>$ python automate.py<br>&gt; 12 scripts ready<br>&gt; 49/49 tests passed</code></div>
+          <h3>Solo Founder Python Automation Kit</h3><p>12 tested Python scripts + PDF guide</p><span class="price">$19</span>
+        </a>
+      </div>
+      <div class="free-banner">
+        <div><strong>Not ready to buy?</strong><span>Grab the free Indie Game Dev Starter Pack or the Free 16x16 RPG Sample Pack.</span></div>
+        <div class="free-actions"><a class="btn btn-primary" href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" data-freelink>Download free on itch.io</a><a class="btn btn-ghost" href="https://samueluzandev.itch.io/pixelforge-16x16-rpg-free-sample" target="_blank" rel="noopener">Free 16x16 RPG Sample Pack</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Assets by <a href="https://samueluzandev.itch.io/indie-dev-free-starter-pack" target="_blank" rel="noopener">samueluzandev</a>. Commercial use OK, no attribution required.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
